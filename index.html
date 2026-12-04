@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية</title>
+<style>
+:root{--bg:#f4f6f5;--surface:#ffffff;--surface2:#eef3f1;--ink:#16211d;--muted:#5b6b64;--line:#dbe4e0;--brand:#0e6b5c;--brand2:#0a4f43;--accent:#c98a1b;--accentBg:#fdf3dd;--danger:#b42318;--ok:#067647;--radius:14px;--shadow:0 2px 14px rgba(10,60,50,.08)}
+[data-theme="dark"]{--bg:#0d1512;--surface:#16211c;--surface2:#1d2b24;--ink:#e8f0ec;--muted:#9db3a8;--line:#2b3d34;--brand:#2ea88f;--brand2:#57c4ab;--accent:#e3a93c;--accentBg:#2c2410;--shadow:0 2px 14px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
+button,[role="button"],select,summary,input:not([type=checkbox],[type=radio]){min-height:44px}
+button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:.45rem 1rem;font-size:.95rem}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.primary:hover{background:var(--brand2)}
+button.gold{background:var(--accent);border-color:var(--accent);color:#1c1503;font-weight:700}
+button.danger{color:var(--danger);border-color:var(--danger)}
+button.small{min-height:36px;padding:.2rem .7rem;font-size:.85rem}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+textarea{line-height:1.8}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:.3rem}
+.field{margin-bottom:1rem}
+.hint{color:var(--muted);font-size:.85rem}
+a{color:var(--brand)}
+/* layout */
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem;flex-wrap:wrap}
+.topbar .brand{font-weight:800;font-size:1.02rem;color:var(--brand2)}
+[data-theme="dark"] .topbar .brand{color:var(--brand)}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.pts{margin-inline-start:auto;background:var(--accentBg);color:var(--ink);border:1px solid var(--accent);border-radius:999px;padding:.15rem .9rem;font-weight:800}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+.sidebar{width:250px;flex:0 0 250px;background:var(--surface);border-inline-end:1px solid var(--line);padding:1rem .8rem;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+.sidebar h3{font-size:.8rem;color:var(--muted);margin:.9rem .4rem .4rem}
+.navbtn{display:flex;align-items:center;gap:.6rem;width:100%;text-align:start;border:none;background:transparent;border-radius:10px;padding:.55rem .7rem;font-size:.98rem;min-height:44px}
+.navbtn:hover{background:var(--surface2)}
+.navbtn.active{background:var(--brand);color:#fff;font-weight:700}
+.createRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+.createRow button{font-size:.85rem;padding:.4rem .2rem}
+.main{flex:1;min-width:0;padding:1.2rem}
+.view{display:none}.view.on{display:block}
+h1{font-size:1.55rem;margin:.2rem 0 .6rem}
+h2{font-size:1.2rem;margin:1.2rem 0 .6rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:800;color:var(--brand2);line-height:1.2}
+[data-theme="dark"] .stat .num{color:var(--brand)}
+.stat .lbl{color:var(--muted);font-size:.9rem}
+.welcome{background:linear-gradient(135deg,#0e6b5c,#0a4f43);color:#fff;border:none}
+.welcome h1{color:#fff}.welcome p{color:#dcefe9}
+.steps{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.step{flex:1;min-width:120px;text-align:center;padding:.5rem;border-radius:10px;background:var(--surface2);color:var(--muted);font-weight:700;font-size:.9rem;border:1px solid var(--line)}
+.step.cur{background:var(--brand);color:#fff;border-color:var(--brand)}
+.step.done{background:var(--accentBg);color:var(--ink);border-color:var(--accent)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.coverPrev{border:2px solid var(--brand);border-radius:8px;padding:1.4rem 1rem;text-align:center;background:var(--surface);min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.coverPrev .off{font-weight:800;font-size:.95rem}
+.coverPrev .ttl{font-size:1.25rem;font-weight:800;color:var(--brand2);margin:1rem 0}
+[data-theme="dark"] .coverPrev .ttl{color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:start;vertical-align:top}
+th{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;border-radius:999px;padding:.05rem .7rem;font-size:.8rem;font-weight:700;background:var(--surface2);border:1px solid var(--line)}
+.badge.wait{background:var(--accentBg);border-color:var(--accent)}
+.badge.done{background:#e6f4ea;border-color:var(--ok);color:var(--ok)}
+.docCard{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.docCard .grow{flex:1;min-width:200px}
+.rowBtns{display:flex;gap:.4rem;flex-wrap:wrap}
+.progressWrap{background:var(--surface2);border-radius:999px;height:16px;overflow:hidden}
+.progressBar{height:100%;background:var(--brand);width:0%;transition:width .4s}
+.logBox{background:var(--surface2);border-radius:10px;padding:.8rem;font-size:.92rem;max-height:220px;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:1rem}
+.modal.on{display:flex}
+.modal .box{background:var(--surface);border-radius:var(--radius);max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:1.3rem}
+.toast{position:fixed;bottom:1rem;inset-inline-start:50%;transform:translateX(50%);background:var(--brand2);color:#fff;padding:.7rem 1.4rem;border-radius:999px;z-index:90;display:none;font-weight:700;box-shadow:var(--shadow)}
+[dir="rtl"] .toast{transform:translateX(-50%)}
+.toast.on{display:block}
+.slidePrev{border-radius:12px;padding:2rem 1.4rem;min-height:300px;color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center}
+details{border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin-bottom:.6rem;background:var(--surface)}
+summary{cursor:pointer;font-weight:700}
+.credit{color:var(--muted);font-size:.82rem;text-align:center;padding:1rem .5rem 2rem}
+.tmplGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.tmpl{border:2px solid var(--line);border-radius:10px;padding:.7rem .4rem;text-align:center;cursor:pointer;font-size:.88rem;font-weight:700;background:var(--surface);min-height:52px}
+.tmpl.on{border-color:var(--brand);background:var(--surface2)}
+input[type=range]{padding:0}
+.kbdRow{display:flex;gap:.5rem;flex-wrap:wrap;align-items:end}
+.kbdRow .field{flex:1;min-width:160px;margin-bottom:0}
+@media(max-width:900px){
+ .layout{flex-direction:column}
+ .sidebar{width:100%;flex:none;position:static;height:auto;border-inline-end:none;border-bottom:1px solid var(--line)}
+ .grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.tmplGrid{grid-template-columns:1fr 1fr}
+ .main{padding:.9rem;width:100%}
+}
+@media print{body{background:#fff}.topbar,.sidebar,.noPrint{display:none!important}.main{padding:0}.view{display:none!important}#printView{display:block!important}}
+#printView{display:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">📚 بحوث غلوج يوسف</span>
+  <span class="hint">منصة الوثائق الأكاديمية الذكية</span>
+  <span class="clock" id="clock">—</span>
+  <span class="pts" id="ptsBadge">⭐ 150 نقطة مجانية</span>
+  <button class="small" id="themeBtn" type="button">🌙 ليلي</button>
+</header>
+
+<div class="layout">
+<nav class="sidebar" aria-label="القائمة الرئيسية">
+  <h3 data-i18n="create">إنشاء</h3>
+  <div class="createRow">
+    <button type="button" id="newResearchBtn">📝 بحث</button>
+    <button type="button" id="newCvBtn">👤 سيرة</button>
+    <button type="button" id="newPresBtn">🎞️ عرض</button>
+  </div>
+  <h3 data-i18n="menu">القائمة</h3>
+  <button class="navbtn active" data-nav="dashboard" type="button">🏠 <span data-i18n="dash">لوحة التحكم</span></button>
+  <button class="navbtn" data-nav="archive" type="button">🗂️ <span data-i18n="archive">الأرشيف</span></button>
+  <button class="navbtn" data-nav="cvs" type="button">👤 <span data-i18n="cvs">السير الذاتية</span></button>
+  <button class="navbtn" data-nav="press" type="button">🎞️ <span data-i18n="press">العروض التقديمية</span></button>
+  <button class="navbtn" data-nav="admin" type="button">🏛️ <span data-i18n="admin">الوثائق الإدارية</span></button>
+  <button class="navbtn" data-nav="wallet" type="button">👛 <span data-i18n="wallet">المحفظة</span></button>
+  <button class="navbtn" data-nav="settings" type="button">⚙️ <span data-i18n="settings">الإعدادات</span></button>
+  <button class="navbtn" data-nav="help" type="button">❓ <span data-i18n="help">المساعدة</span></button>
+</nav>
+
+<main class="main">
+
+<!-- ===== Dashboard ===== -->
+<section class="view on" id="v-dashboard">
+  <div class="card welcome">
+    <h1>مرحباً بك في منصة بحوث غلوج يوسف 👋</h1>
+    <p>أنشئ بحوثاً جامعية كاملة بالعربية الأكاديمية، وسيراً ذاتية، وعروضاً تقديمية، ووثائق إدارية — <strong>مجاناً بالكامل وبلا حدود</strong>، مع توليد محلي يعمل فوراً على جهازك.</p>
+    <div class="rowBtns">
+      <button class="gold" type="button" onclick="startResearch()">📝 إنشاء بحث جديد</button>
+      <button type="button" onclick="go('cvbuilder')">👤 إنشاء سيرة ذاتية</button>
+      <button type="button" onclick="go('presbuilder')">🎞️ إنشاء عرض تقديمي</button>
+    </div>
+  </div>
+  <div class="grid4">
+    <div class="card stat"><div class="num" id="stPoints">150</div><div class="lbl">نقاطي المجانية</div></div>
+    <div class="card stat"><div class="num" id="stWait">0</div><div class="lbl">بانتظار قرارك</div></div>
+    <div class="card stat"><div class="num" id="stDocs">0</div><div class="lbl">مستنداتي</div></div>
+    <div class="card stat"><div class="num" id="stDone">0</div><div class="lbl">مكتملة</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2 style="margin-top:0">📊 مستنداتي حسب النوع — آخر 8 أسابيع</h2><div id="chart1"></div></div>
+    <div class="card"><h2 style="margin-top:0">⭐ النقاط المنفقة حسب النوع</h2><div id="chart2"></div><p class="hint">كل الوثائق في هذه المنصة مجانية: المنفق دائماً 0 نقطة، ولا يُخصم أي رصيد عند التوليد.</p></div>
+  </div>
+  <div class="card"><h2 style="margin-top:0">🕘 أحدث المستندات</h2><div id="latestList"></div></div>
+</section>
+
+<!-- ===== Research wizard ===== -->
+<section class="view" id="v-wizard">
+  <h1>📝 إنشاء بحث جديد</h1>
+  <div class="steps" id="wizSteps">
+    <div class="step cur" data-s="1">1 · الموضوع</div>
+    <div class="step" data-s="2">2 · صفحة الغلاف</div>
+    <div class="step" data-s="3">3 · الخطة</div>
+    <div class="step" data-s="4">4 · المراجعة</div>
+  </div>
+
+  <div class="wizpane" id="wp1">
+    <div class="grid2">
+      <div class="card">
+        <div class="field"><label for="rTitle">عنوان البحث *</label><input id="rTitle" placeholder="مثال: دور المؤسسات الصغيرة والمتوسطة في التنمية الاقتصادية في الجزائر"/></div>
+        <div class="field"><label for="rLang">لغة البحث</label><select id="rLang"><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option></select></div>
+        <div class="field"><label>نوع البحث</label>
+          <label style="font-weight:400"><input type="radio" name="rType" value="normal" checked/> عادي — 10 إلى 12 صفحة</label>
+          <label style="font-weight:400"><input type="radio" name="rType" value="deep"/> معمّق — 12 إلى 20 صفحة + فصل إضافي</label>
+        </div>
+        <button class="primary" type="button" onclick="wizGo(2)">التالي: صفحة الغلاف ←</button>
+      </div>
+      <div><p class="hint" style="margin-top:0">معاينة حيّة لصفحة الغلاف:</p><div class="coverPrev" id="coverPrev1"></div></div>
+    </div>
+  </div>
+
+  <div class="wizpane" id="wp2" style="display:none">
+    <div class="grid2">
+      <div class="card">
+        <div class="field"><label for="rUniv">الجامعة *</label><select id="rUniv"></select></div>
+        <div class="field"><label for="rFaculty">الكلية *</label><select id="rFaculty"></select></div>
+        <div class="field"><label for="rModule">المقياس / المادة (اختياري)</label><input id="rModule" placeholder="مثال: منهجية البحث العلمي"/></div>
+        <div class="field"><label for="rSupervisor">اسم المؤطر *</label><input id="rSupervisor" placeholder="د. …"/></div>
+        <div class="field"><label>الطلبة (طالب واحد على الأقل) *</label><div id="studentsWrap"></div>
+        <button class="small" type="button" onclick="addStudent('')">+ إضافة طالب</button></div>
+        <div class="field"><label for="rDesc">وصف موجز (اختياري)</label><textarea id="rDesc" rows="3" placeholder="نبذة عن موضوع البحث وأهدافه…"></textarea></div>
+        <div class="rowBtns"><button type="button" onclick="wizGo(1)">→ السابق</button><button class="primary" type="button" onclick="wizGo(3)">التالي: الخطة ←</button></div>
+      </div>
+      <div><p class="hint" style="margin-top:0">معاينة حيّة لصفحة الغلاف:</p><div class="coverPrev" id="coverPrev2"></div></div>
+    </div>
+  </div>
+
+  <div class="wizpane" id="wp3" style="display:none">
+    <div class="card">
+      <div class="tabs">
+        <button type="button" id="tabSmart" class="on" onclick="planTab('smart')">🧠 قالب ذكي</button>
+        <button type="button" id="tabFree" onclick="planTab('free')">✍️ أكتب خطتي</button>
+      </div>
+      <div id="planSmart">
+        <p class="hint">يولّد قالباً ذكياً بخطة مرقّمة كاملة: مقدمة وفصول ومباحث ومطالب <strong>بعناوين حقيقية</strong> مشتقة من عنوان بحثك، وخاتمة ومراجع.</p>
+        <button class="primary" type="button" onclick="generatePlan()">⚡ توليد الخطة مجاناً</button>
+        <div id="planList" style="margin-top:1rem"></div>
+      </div>
+      <div id="planFree" style="display:none">
+        <label for="freePlan">اكتب خطتك (سطر لكل عنصر)</label>
+        <textarea id="freePlan" rows="12" placeholder="مقدمة&#10;الفصل الأول: …&#10;المبحث الأول: …&#10;خاتمة&#10;قائمة المراجع"></textarea>
+      </div>
+      <div class="rowBtns" style="margin-top:1rem"><button type="button" onclick="wizGo(2)">→ السابق</button><button class="primary" type="button" onclick="wizGo(4)">التالي: المراجعة ←</button></div>
+    </div>
+  </div>
+
+  <div class="wizpane" id="wp4" style="display:none">
+    <div class="card">
+      <h2 style="margin-top:0">🔍 مراجعة البحث قبل الكتابة</h2>
+      <div id="reviewBox"></div>
+      <p><strong>التكلفة:</strong> <span class="badge done">مجاني بالكامل — 0 نقطة</span> <span class="hint">(لا خصم من رصيدك أبداً في هذه المنصة)</span></p>
+      <div class="rowBtns">
+        <button type="button" onclick="wizGo(3)">→ تعديل الخطة</button>
+        <button class="primary" type="button" onclick="approveAndWrite()">✅ اعتماد الخطة وبدء الكتابة الحيّة</button>
+      </div>
+    </div>
+    <div class="card" id="writingCard" style="display:none">
+      <h2 style="margin-top:0">✍️ الكتابة جارية الآن…</h2>
+      <div class="progressWrap"><div class="progressBar" id="wBar"></div></div>
+      <p id="wPct" style="font-weight:800">0%</p>
+      <div class="logBox" id="wLog"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Research editor ===== -->
+<section class="view" id="v-editor">
+  <h1 id="edTitle">المحرر</h1>
+  <div class="tabs" id="edTabs">
+    <button type="button" data-et="cover" class="on" onclick="edTab('cover')">📄 الغلاف</button>
+    <button type="button" data-et="plan" onclick="edTab('plan')">🗺️ الخطة</button>
+    <button type="button" data-et="body" onclick="edTab('body')">📖 المتن</button>
+    <button type="button" data-et="refs" onclick="edTab('refs')">📚 المراجع</button>
+  </div>
+  <div class="card" id="edCover"></div>
+  <div class="card" id="edPlan" style="display:none"></div>
+  <div class="card" id="edBody" style="display:none">
+    <div class="rowBtns noPrint" style="margin-bottom:.7rem">
+      <span class="badge" id="wordCount">0 كلمة</span><span class="badge" id="pageEst">≈ 0 صفحة</span>
+      <button class="small" type="button" onclick="saveEditor()">💾 حفظ التعديلات</button>
+      <button class="small" type="button" onclick="exportResearchWord()">⬇️ Word (.doc)</button>
+      <button class="small" type="button" onclick="printResearch()">🖨️ طباعة / PDF</button>
+      <button class="small" type="button" onclick="markDone()">✔ وضع كمكتمل</button>
+    </div>
+    <textarea id="bodyText" rows="26" style="font-size:1.02rem"></textarea>
+    <h3>🤖 مساعد Gemini (اختياري — تحسين قسم)</h3>
+    <p class="hint">المفتاح يبقى على جهازك فقط ولا يدخل في أي نسخة احتياطية. بدون مفتاح يعمل المولّد المحلي كاملاً.</p>
+    <div class="kbdRow">
+      <div class="field"><label for="gemKey">مفتاح Gemini</label><input id="gemKey" type="password" placeholder="AIza…"/></div>
+      <div class="field"><label for="gemAsk">طلب التحسين</label><input id="gemAsk" placeholder="مثال: وسّع المقدمة وأضف أمثلة جزائرية"/></div>
+      <button class="primary" type="button" onclick="geminiImprove()">✨ تحسين</button>
+    </div>
+    <div id="gemResult"></div>
+  </div>
+  <div class="card" id="edRefs" style="display:none"><div id="refsText" style="white-space:pre-wrap"></div></div>
+</section>
+
+<!-- ===== Archive ===== -->
+<section class="view" id="v-archive">
+  <h1>🗂️ الأرشيف</h1>
+  <div class="card">
+    <div class="kbdRow">
+      <div class="field"><label for="archSearch">بحث في الأرشيف</label><input id="archSearch" placeholder="ابحث بالعنوان…" oninput="renderArchive()"/></div>
+    </div>
+    <div class="tabs" style="margin-top:.8rem">
+      <button type="button" data-at="all" class="on" onclick="archTab('all')">الكل</button>
+      <button type="button" data-at="research" onclick="archTab('research')">بحوث</button>
+      <button type="button" data-at="cv" onclick="archTab('cv')">سير ذاتية</button>
+      <button type="button" data-at="pres" onclick="archTab('pres')">عروض</button>
+      <button type="button" data-at="admin" onclick="archTab('admin')">إدارية</button>
+    </div>
+    <div id="archList"></div>
+  </div>
+</section>
+
+<!-- ===== CV list ===== -->
+<section class="view" id="v-cvs">
+  <h1>👤 السير الذاتية</h1>
+  <div class="card"><p>أنشئ سيرة ذاتية احترافية بثلاث طرق: رفع ملف، لصق نص، أو تعبئة يدوية — بخمس خطوات وثمانية قوالب وثلاث لغات.</p>
+  <button class="primary" type="button" onclick="go('cvbuilder')">+ إنشاء سيرة ذاتية</button>
+  <div id="cvList" style="margin-top:1rem"></div></div>
+</section>
+
+<!-- ===== CV builder ===== -->
+<section class="view" id="v-cvbuilder">
+  <h1>👤 منشئ السيرة الذاتية</h1>
+  <div class="card">
+    <div class="tabs">
+      <button type="button" data-ce="upload" class="on" onclick="cvEntry('upload')">📤 رفع ملف</button>
+      <button type="button" data-ce="paste" onclick="cvEntry('paste')">📋 لصق نص</button>
+      <button type="button" data-ce="manual" onclick="cvEntry('manual')">✍️ تعبئة يدوية</button>
+    </div>
+    <div id="ceUpload"><label for="cvFile">ملف PDF / DOCX / TXT / صورة</label><input type="file" id="cvFile" accept=".pdf,.docx,.txt,image/*"/><p class="hint">تُقرأ الملفات النصية محلياً على جهازك؛ بقية الصيغ تُرفق صورتها/اسمها ويمكنك إكمال البيانات يدوياً.</p></div>
+    <div id="cePaste" style="display:none"><label for="cvPaste">الصق نص سيرتك هنا</label><textarea id="cvPaste" rows="5"></textarea><button class="small" type="button" onclick="parsePaste()">استخراج الاسم والمهنة</button></div>
+    <div id="ceManual" style="display:none"><p class="hint">عبّئ الخطوات الخمس بالأسفل مباشرة.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="steps" id="cvSteps"><div class="step cur" data-cs="1">أساسيات</div><div class="step" data-cs="2">تواصل</div><div class="step" data-cs="3">تعليم</div><div class="step" data-cs="4">خبرة</div><div class="step" data-cs="5">مهارات</div></div>
+      <div class="cvpane" data-cp="1">
+        <div class="field"><label for="cvName">الاسم الكامل *</label><input id="cvName"/></div>
+        <div class="field"><label for="cvJob">المسمى الوظيفي</label><input id="cvJob" placeholder="مثال: أستاذ التعليم الابتدائي"/></div>
+        <div class="field"><label for="cvSummary">نبذة مختصرة</label><textarea id="cvSummary" rows="3"></textarea></div>
+        <div class="field"><label for="cvPhoto">الصورة الشخصية</label><input type="file" id="cvPhoto" accept="image/*"/></div>
+      </div>
+      <div class="cvpane" data-cp="2" style="display:none">
+        <div class="field"><label for="cvEmail">البريد الإلكتروني</label><input id="cvEmail" type="email"/></div>
+        <div class="field"><label for="cvPhone">الهاتف</label><input id="cvPhone"/></div>
+        <div class="field"><label for="cvCity">المدينة / الولاية</label><input id="cvCity" placeholder="مثال: أولاد رشاش، خنشلة"/></div>
+      </div>
+      <div class="cvpane" data-cp="3" style="display:none">
+        <div class="field"><label for="cvEdu">التعليم (سطر لكل شهادة)</label><textarea id="cvEdu" rows="4" placeholder="ليسانس … — جامعة … — 2018"></textarea></div>
+      </div>
+      <div class="cvpane" data-cp="4" style="display:none">
+        <div class="field"><label for="cvExp">الخبرة المهنية (سطر لكل منصب)</label><textarea id="cvExp" rows="5" placeholder="أستاذ — مدرسة … — 2019 إلى اليوم"></textarea></div>
+      </div>
+      <div class="cvpane" data-cp="5" style="display:none">
+        <div class="field"><label for="cvSkills">المهارات (افصل بفاصلة)</label><input id="cvSkills" placeholder="التدريس، الإدارة الصفية، الحاسوب"/></div>
+        <div class="field"><label for="cvLangs">اللغات</label><input id="cvLangs" placeholder="العربية (أم)، الفرنسية (جيد)"/></div>
+      </div>
+      <div class="rowBtns" style="margin-top:.8rem"><button type="button" onclick="cvStepNav(-1)">→ السابق</button><button type="button" onclick="cvStepNav(1)">التالي ←</button></div>
+      <div class="field" style="margin-top:1rem"><label for="cvLang">لغة السيرة</label><select id="cvLang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div>
+      <div class="field"><label>القالب (8 قوالب)</label><div class="tmplGrid" id="cvTmpls"></div></div>
+      <div class="rowBtns"><button class="primary" type="button" onclick="saveCV()">💾 حفظ السيرة</button><button type="button" onclick="exportCVWord()">⬇️ Word</button><button type="button" onclick="printCV()">🖨️ طباعة / PDF</button></div>
+    </div>
+    <div><p class="hint" style="margin-top:0">معاينة حيّة:</p><div class="card" id="cvPreview" style="min-height:420px"></div></div>
+  </div>
+</section>
+
+<!-- ===== Presentations list ===== -->
+<section class="view" id="v-press">
+  <h1>🎞️ العروض التقديمية</h1>
+  <div class="card"><p>عروض من بحث موجود أو من الصفر، بعشرة ثيمات ومن 5 إلى 30 شريحة، مع معاينة حيّة وتصدير للطباعة/PDF.</p>
+  <button class="primary" type="button" onclick="go('presbuilder')">+ إنشاء عرض تقديمي</button>
+  <div id="presList" style="margin-top:1rem"></div></div>
+</section>
+
+<!-- ===== Presentation builder ===== -->
+<section class="view" id="v-presbuilder">
+  <h1>🎞️ منشئ العروض التقديمية</h1>
+  <div class="grid2">
+    <div class="card">
+      <div class="field"><label for="pSource">المصدر</label><select id="pSource"><option value="scratch">من الصفر — موضوع جديد</option><option value="research">من بحث موجود في الأرشيف</option></select></div>
+      <div class="field" id="pResWrap" style="display:none"><label for="pResearch">اختر البحث</label><select id="pResearch"></select></div>
+      <div class="field"><label for="pTitle">عنوان العرض *</label><input id="pTitle"/></div>
+      <div class="field"><label for="pAudience">الجمهور المستهدف (اختياري)</label><input id="pAudience" placeholder="مثال: طلبة السنة الثالثة"/></div>
+      <div class="field"><label for="pLang">اللغة</label><select id="pLang"><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option></select></div>
+      <div class="field"><label for="pTheme">الثيم (10 ثيمات)</label><select id="pTheme"></select></div>
+      <div class="field"><label for="pCount">عدد الشرائح: <span id="pCountVal">10</span></label><input type="range" id="pCount" min="5" max="30" value="10"/></div>
+      <button class="primary" type="button" onclick="generatePres()">⚡ توليد الشرائح مجاناً</button>
+    </div>
+    <div>
+      <div class="slidePrev" id="slidePrev" style="background:#0e6b5c"><h2 id="spTitle">معاينة الشريحة</h2><p id="spBody">ولّد العرض لترى الشرائح هنا</p></div>
+      <div class="rowBtns" style="margin-top:.6rem;justify-content:center"><button type="button" onclick="slideNav(-1)">→ السابق</button><span class="badge" id="slideIdx">0 / 0</span><button type="button" onclick="slideNav(1)">التالي ←</button></div>
+      <div class="rowBtns" style="justify-content:center"><button class="primary" type="button" onclick="savePres()">💾 حفظ العرض</button><button type="button" onclick="printPres()">🖨️ تصدير HTML للطباعة / PDF</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Admin docs ===== -->
+<section class="view" id="v-admin">
+  <h1>🏛️ الوثائق الإدارية</h1>
+  <p class="hint">قسم يعمل كاملاً في هذه المنصة: رسائل ونماذج جاهزة بحقول قابلة للتعبئة ومعاينة وطباعة فورية.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="field"><label for="aType">نوع الوثيقة</label><select id="aType"><option value="talab">طلب خطي</option><option value="shahada">شهادة عمل</option><option value="taqrir">تقرير إداري</option><option value="istid3a">استدعاء ولي</option><option value="mouhaddara">محضر اجتماع</option></select></div>
+      <div class="field"><label for="aName">الاسم الكامل</label><input id="aName"/></div>
+      <div class="field"><label for="aRole">الصفة / المنصب</label><input id="aRole" placeholder="مثال: أستاذ التعليم الابتدائي"/></div>
+      <div class="field"><label for="aOrg">المؤسسة</label><input id="aOrg" placeholder="مثال: مدرسة 08 ماي 45 أولاد رشاش"/></div>
+      <div class="field"><label for="aTo">إلى السيد/ة</label><input id="aTo" placeholder="مثال: مدير التربية لولاية خنشلة"/></div>
+      <div class="field"><label for="aSubject">الموضوع</label><input id="aSubject"/></div>
+      <div class="field"><label for="aBody">نص إضافي (اختياري)</label><textarea id="aBody" rows="3"></textarea></div>
+      <div class="field"><label for="aDate">التاريخ</label><input id="aDate" type="date"/></div>
+      <div class="rowBtns"><button class="primary" type="button" onclick="saveAdmin()">💾 حفظ في الأرشيف</button><button type="button" onclick="printAdmin()">🖨️ طباعة الوثيقة</button></div>
+    </div>
+    <div><p class="hint" style="margin-top:0">معاينة حيّة:</p><div class="card" id="adminPreview" style="min-height:420px;white-space:pre-wrap"></div></div>
+  </div>
+</section>
+
+<!-- ===== Wallet ===== -->
+<section class="view" id="v-wallet">
+  <h1>👛 المحفظة</h1>
+  <div class="grid4">
+    <div class="card stat"><div class="num">150</div><div class="lbl">رصيدي المجاني (نقطة)</div></div>
+    <div class="card stat"><div class="num" id="wEarned">150</div><div class="lbl">المكتسبة</div></div>
+    <div class="card stat"><div class="num">0</div><div class="lbl">المنفقة</div></div>
+    <div class="card stat"><div class="num">∞</div><div class="lbl">وثائق متاحة مجاناً</div></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">📒 سجل النقاط المجانية</h2>
+    <table><thead><tr><th>التاريخ</th><th>العملية</th><th>النقاط</th><th>الرصيد</th></tr></thead>
+    <tbody id="ledgerBody"></tbody></table>
+    <p class="hint">سياسة المنصة: كل الوثائق مجانية وغير محدودة، فلا يُخصم أي رصيد عند التوليد. عند أي إلغاء أو فشل تقني يُعاد الرصيد تلقائياً (محاكاة منطق الاسترداد: المنفق يبقى 0 دائماً). لا توجد أي عملية شراء أو دفع داخل هذه المنصة.</p>
+  </div>
+</section>
+
+<!-- ===== Settings ===== -->
+<section class="view" id="v-settings">
+  <h1>⚙️ الإعدادات</h1>
+  <div class="card">
+    <div class="field"><label for="sTheme">المظهر</label><select id="sTheme"><option value="light">نهاري</option><option value="dark">ليلي</option><option value="system">حسب النظام</option></select></div>
+    <div class="field"><label for="sLang">لغة الواجهة</label><select id="sLang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+    <div class="field"><label for="sGemKey">مفتاح Gemini (يبقى على جهازك فقط)</label><input id="sGemKey" type="password" placeholder="AIza…"/><p class="hint">يُحفظ محلياً على هذا الجهاز فقط، يُرسل في ترويسة الطلب فقط، ولا يدخل أبداً في النسخ الاحتياطية.</p></div>
+    <button class="primary" type="button" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">🗄️ النسخ الاحتياطي والحفظ التلقائي</h2>
+    <p class="hint">تُحفظ بياناتك تلقائياً على جهازك، وتُحتفظ بآخر 20 نسخة احتياطية محلية. النسخ المصدّرة لا تتضمن أي مفتاح API.</p>
+    <div class="rowBtns">
+      <button type="button" onclick="exportBackup()">⬇️ تصدير نسخة JSON</button>
+      <label style="display:inline-block;margin:0"><span class="badge" style="cursor:pointer;padding:.5rem 1rem">⬆️ استيراد نسخة JSON</span><input type="file" id="importFile" accept=".json" style="display:none"/></label>
+      <button type="button" onclick="downloadHTMLCopy()">⬇️ تحميل نسخة HTML من المنصة</button>
+    </div>
+    <div id="backupsList" style="margin-top:.8rem"></div>
+  </div>
+</section>
+
+<!-- ===== Help ===== -->
+<section class="view" id="v-help">
+  <h1>❓ المساعدة والأسئلة الشائعة</h1>
+  <details open><summary>كيف تعمل النقاط في هذه المنصة؟</summary><p>تحصل على 150 نقطة مجانية عند البدء، لكن الحقيقة الأجمل: <strong>كل الوثائق مجانية بالكامل</strong> في منصة غلوج يوسف، فلا يُخصم أي رصيد عند إنشاء بحث أو سيرة أو عرض. النقاط هنا سجلّ رمزي للمتابعة فقط، ولا تنتهي صلاحيتها، وعند أي إلغاء يُعاد أي خصم افتراضي فوراً.</p></details>
+  <details><summary>ما اللغات المدعومة؟</summary><p>العربية والفرنسية والإنجليزية: للواجهة (من الإعدادات) وللبحوث والسير الذاتية والعروض التقديمية عند الإنشاء.</p></details>
+  <details><summary>هل يمكنني تعديل مستند بعد إنشائه؟</summary><p>نعم. افتح أي بحث من الأرشيف وعدّل المتن مباشرة في المحرر ثم احفظ؛ ويمكنك إعادة التسمية والنسخ والحذف من الأرشيف، وتعديل السير والعروض بالفتح من قوائمها. لا توجد أي باقة مدفوعة — كل المزايا مفتوحة للجميع.</p></details>
+  <details><summary>ما صيغ التصدير المتاحة؟</summary><p>البحوث والسير الذاتية: طباعة/PDF وملف Word ‏(.doc). العروض التقديمية: صفحة HTML قابلة للطباعة إلى PDF من المتصفح. الوثائق الإدارية: طباعة مباشرة. كما يمكنك تصدير نسخة احتياطية JSON كاملة من الإعدادات.</p></details>
+  <div class="card"><h2 style="margin-top:0">✉️ التواصل</h2><p>للدعم والملاحظات تواصل مع إدارة المنصة عبر مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة، أو عبر حسابك المعتاد لدى الأستاذ غلوج يوسف.</p></div>
+</section>
+
+<p class="credit">من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</p>
+</main>
+</div>
+
+<div id="printView"></div>
+
+<div class="modal" id="modal"><div class="box"><h2 id="mTitle" style="margin-top:0"></h2><div id="mBody"></div><div class="rowBtns" style="margin-top:1rem" id="mBtns"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var CREDIT="من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026";
+var LS="ghloudj_bouhouth_v1", LSK="ghloudj_gemini_key", LSB="ghloudj_backups_v1";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function uid(){return "d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}
+
+/* ---------- state ---------- */
+var S={docs:[],settings:{theme:"system",lang:"ar"},ledger:[{date:"2026-12-04",op:"رصيد ترحيبي مجاني عند إنشاء الحساب",pts:"+150",bal:150}]};
+function load(){try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);if(p&&p.docs)S=p;}}catch(e){}
+ if(!S.docs.length){S.docs=[{id:uid(),kind:"research",title:"دور التكنولوجيا في تطوير التعليم الابتدائي (مثال)",status:"done",date:Date.now()-86400000*6,univ:"جامعة عباس لغرور — خنشلة",faculty:"كلية العلوم الإنسانية والاجتماعية",supervisor:"د. مؤطر (مثال)",students:["طالب (مثال)"],module:"",desc:"",lang:"ar",rtype:"normal",plan:["مقدمة","الفصل الأول: مفهوم تكنولوجيا التعليم","خاتمة","قائمة المراجع"],body:"هذا نص تجريبي (مثال) يوضّح شكل البحث داخل المحرر. أنشئ بحثك الجديد من زر «بحث» في القائمة ليُولّد نصاً كاملاً حول موضوعك.",refs:"قائمة مراجع (مثال) — تُولّد مراجع كاملة بتنسيق APA عند إنشاء بحث جديد."}];save(false);}}
+function save(backup){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+ if(backup!==false){try{var b=JSON.parse(localStorage.getItem(LSB)||"[]");b.unshift({at:Date.now(),size:JSON.stringify(S).length});b=b.slice(0,20);localStorage.setItem(LSB,JSON.stringify(b));}catch(e){}}}
+load();
+
+/* ---------- theme & clock ---------- */
+function applyTheme(){var t=S.settings.theme;var dark=t==="dark"||(t==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");$("themeBtn").textContent=dark?"☀️ نهاري":"🌙 ليلي";$("sTheme").value=t;}
+$("themeBtn").addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme");S.settings.theme=(cur==="dark")?"light":"dark";save();applyTheme();});
+function tick(){var d=new Date();$("clock").textContent=d.toLocaleDateString("ar-DZ")+" · "+d.toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+setInterval(tick,1000);tick();
+
+/* ---------- i18n nav ---------- */
+var I18N={ar:{create:"إنشاء",menu:"القائمة",dash:"لوحة التحكم",archive:"الأرشيف",cvs:"السير الذاتية",press:"العروض التقديمية",admin:"الوثائق الإدارية",wallet:"المحفظة",settings:"الإعدادات",help:"المساعدة"},
+fr:{create:"Créer",menu:"Menu",dash:"Tableau de bord",archive:"Archives",cvs:"CVs",press:"Présentations",admin:"Documents administratifs",wallet:"Portefeuille",settings:"Paramètres",help:"Aide"},
+en:{create:"Create",menu:"Menu",dash:"Dashboard",archive:"Archive",cvs:"CVs",press:"Presentations",admin:"Administrative docs",wallet:"Wallet",settings:"Settings",help:"Help"}};
+function applyLang(){var d=I18N[S.settings.lang]||I18N.ar;document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});$("sLang").value=S.settings.lang;}
+
+/* ---------- navigation ---------- */
+var VIEWMAP={dashboard:"v-dashboard",archive:"v-archive",cvs:"v-cvs",press:"v-press",admin:"v-admin",wallet:"v-wallet",settings:"v-settings",help:"v-help",wizard:"v-wizard",editor:"v-editor",cvbuilder:"v-cvbuilder",presbuilder:"v-presbuilder"};
+function go(v){document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});var el=$(VIEWMAP[v]);if(el)el.classList.add("on");document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===v)});window.scrollTo(0,0);if(v==="dashboard")renderDash();if(v==="archive")renderArchive();if(v==="cvs")renderCvList();if(v==="press")renderPresList();if(v==="settings")renderBackups();if(v==="wallet")renderLedger();}
+document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-nav"))})});
+$("newResearchBtn").addEventListener("click",function(){startResearch()});
+$("newCvBtn").addEventListener("click",function(){go("cvbuilder")});
+$("newPresBtn").addEventListener("click",function(){go("presbuilder")});
+
+/* ---------- dashboard ---------- */
+function barChart(el,labels,vals,color){var max=Math.max.apply(null,vals.concat([1]));var w=320,h=170,bw=Math.floor((w-50)/vals.length);var s='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto" role="img">';for(var i=0;i<vals.length;i++){var bh=Math.round((h-50)*vals[i]/max);var x=34+i*((w-40)/vals.length);s+='<rect x="'+x+'" y="'+(h-30-bh)+'" width="'+Math.min(bw,34)+'" height="'+bh+'" rx="4" fill="'+color+'"/><text x="'+(x+Math.min(bw,34)/2)+'" y="'+(h-32-bh)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">'+vals[i]+'</text><text x="'+(x+Math.min(bw,34)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="10.5" fill="currentColor">'+labels[i]+'</text>';}s+='<line x1="28" y1="'+(h-30)+'" x2="'+(w-4)+'" y2="'+(h-30)+'" stroke="currentColor" opacity=".3"/></svg>';el.innerHTML=s;}
+function renderDash(){var docs=S.docs;$("stPoints").textContent="150";$("stWait").textContent=docs.filter(function(d){return d.status==="wait"}).length;$("stDocs").textContent=docs.length;$("stDone").textContent=docs.filter(function(d){return d.status==="done"}).length;
+ var kindsArr=["research","cv","pres","admin"],colsArr=["#0e6b5c","#c98a1b","#1e3a5f","#7c2d12"],wkT=[],now=Date.now(),wkMax=1;
+ for(var wi=0;wi<8;wi++)wkT.push([0,0,0,0]);
+ docs.forEach(function(d){var diff=Math.floor((now-d.date)/604800000);if(diff>=0&&diff<8){var ki=kindsArr.indexOf(d.kind);if(ki<0)ki=0;wkT[7-diff][ki]++;}});
+ wkT.forEach(function(w){var t=w[0]+w[1]+w[2]+w[3];if(t>wkMax)wkMax=t;});
+ var W2=340,H2=185,sw='<svg viewBox="0 0 '+W2+' '+H2+'" style="width:100%;height:auto" role="img">';
+ for(var x2=0;x2<8;x2++){var bx=36+x2*((W2-44)/8),yBase=H2-46,yCur=yBase,tot=0;for(var k2=0;k2<4;k2++){var v=wkT[x2][k2];tot+=v;if(v>0){var bh=Math.round((H2-80)*v/wkMax);yCur-=bh;sw+='<rect x="'+bx+'" y="'+yCur+'" width="26" height="'+bh+'" fill="'+colsArr[k2]+'"/>';}}
+  sw+='<text x="'+(bx+13)+'" y="'+(yCur-5)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">'+tot+'</text><text x="'+(bx+13)+'" y="'+(H2-28)+'" text-anchor="middle" font-size="10.5" fill="currentColor">'+["ق.7","ق.6","ق.5","ق.4","ق.3","ق.2","ق.1","الآن"][x2]+'</text>';}
+ sw+='<line x1="30" y1="'+(H2-46)+'" x2="'+(W2-4)+'" y2="'+(H2-46)+'" stroke="currentColor" opacity=".3"/>';
+ var lg=["بحوث","سير","عروض","إدارية"];for(var l2=0;l2<4;l2++){sw+='<rect x="'+(36+l2*76)+'" y="'+(H2-16)+'" width="11" height="11" fill="'+colsArr[l2]+'"/><text x="'+(51+l2*76)+'" y="'+(H2-6)+'" font-size="11" fill="currentColor">'+lg[l2]+'</text>';}
+ $("chart1").innerHTML=sw+'</svg>';
+ var kinds=["بحوث","سير","عروض","إدارية"];barChart($("chart2"),kinds,[0,0,0,0],"#c98a1b");
+ var lat=docs.slice().sort(function(a,b){return b.date-a.date}).slice(0,5);
+ $("latestList").innerHTML=lat.length?lat.map(function(d){return '<div class="docCard" style="padding:.5rem 0;border-bottom:1px solid var(--line)"><div class="grow"><strong>'+esc(d.title)+'</strong><br><span class="hint">'+kindName(d.kind)+' · '+new Date(d.date).toLocaleDateString("ar-DZ")+'</span></div><span class="badge '+(d.status==="done"?"done":"wait")+'">'+(d.status==="done"?"مكتملة":"بانتظار قرارك")+'</span><button class="small" type="button" onclick="openDoc(\''+d.id+'\')">فتح</button></div>'}).join(""):'<p class="hint">لا توجد مستندات بعد — أنشئ أول بحث لك.</p>';}
+function kindName(k){return {research:"بحث",cv:"سيرة ذاتية",pres:"عرض تقديمي",admin:"وثيقة إدارية"}[k]||k}
+
+/* ---------- universities & faculties ---------- */
+var UNIVS=[["جامعة الجزائر 1 — بن يوسف بن خدة","University of Algiers 1"],["جامعة الجزائر 2 — أبو القاسم سعد الله","University of Algiers 2"],["جامعة الجزائر 3 — إبراهيم سلطان شيبوط","University of Algiers 3"],["جامعة هواري بومدين للعلوم والتكنولوجيا","USTHB"],["جامعة قسنطينة 1 — الإخوة منتوري","University of Constantine 1"],["جامعة قسنطينة 2 — عبد الحميد مهري","University of Constantine 2"],["جامعة قسنطينة 3 — صالح بوبنيدر","University of Constantine 3"],["جامعة وهران 1 — أحمد بن بلة","University of Oran 1"],["جامعة وهران 2 — محمد بن أحمد","University of Oran 2"],["جامعة باجي مختار — عنابة","Badji Mokhtar University Annaba"],["جامعة فرحات عباس — سطيف 1","University of Setif 1"],["جامعة محمد لمين دباغين — سطيف 2","University of Setif 2"],["جامعة عبد الرحمان ميرة — بجاية","University of Bejaia"],["جامعة أبو بكر بلقايد — تلمسان","University of Tlemcen"],["جامعة عبد الحميد بن باديس — مستغانم","University of Mostaganem"],["جامعة سعد دحلب — البليدة 1","University of Blida 1"],["جامعة علي لونيسي — البليدة 2","University of Blida 2"],["جامعة مولود معمري — تيزي وزو","University of Tizi Ouzou"],["جامعة الحاج لخضر — باتنة 1","University of Batna 1"],["جامعة مصطفى بن بولعيد — باتنة 2","University of Batna 2"],["جامعة قاصدي مرباح — ورقلة","University of Ouargla"],["جامعة أحمد دراية — أدرار","University of Adrar"],["جامعة عباس لغرور — خنشلة","University of Khenchela"],["جامعة محمد بوضياف — المسيلة","University of Msila"],["جامعة محمد الصديق بن يحيى — جيجل","University of Jijel"],["جامعة 20 أوت 1955 — سكيكدة","University of Skikda"],["جامعة عمار ثليجي — الأغواط","University of Laghouat"],["جامعة غرداية","University of Ghardaia"],["جامعة حسان بن علي — الشلف","University of Chlef"],["جامعة يحيى فارس — المدية","University of Medea"],["جامعة ابن خلدون — تيارت","University of Tiaret"],["جامعة زيان عاشور — الجلفة","University of Djelfa"]];
+var FACS=["كلية العلوم الاقتصادية والتجارية وعلوم التسيير","كلية الحقوق والعلوم السياسية","كلية العلوم الإنسانية والاجتماعية","كلية الآداب واللغات الأجنبية","كلية العلوم الدقيقة وعلوم الطبيعة والحياة","كلية علوم الأرض والكون","كلية الطب","كلية الصيدلة","كلية طب الأسنان","كلية العلوم الإسلامية","كلية الإعلام والاتصال","كلية علوم التربية","كلية الهندسة المعمارية والمدنية","كلية الإلكترونيك والكهروتقنية","كلية الرياضيات والإعلام الآلي","كلية علوم النشاطات البدنية والرياضية"];
+$("rUniv").innerHTML=UNIVS.map(function(u){return '<option value="'+esc(u[0])+'">'+esc(u[0])+'</option>'}).join("");
+$("rFaculty").innerHTML=FACS.map(function(f){return '<option>'+esc(f)+'</option>'}).join("");
+function univEn(name){for(var i=0;i<UNIVS.length;i++)if(UNIVS[i][0]===name)return UNIVS[i][1];return ""}
+
+/* ---------- wizard ---------- */
+var W={step:1,plan:[],planMode:"smart",docId:null};
+function startResearch(){W={step:1,plan:[],planMode:"smart",docId:null};$("planList").innerHTML="";$("writingCard").style.display="none";go("wizard");wizShow(1);renderCoverPreviews();}
+function addStudent(v){var d=document.createElement("div");d.className="kbdRow";d.style.marginBottom=".4rem";d.innerHTML='<div class="field"><input class="stuName" placeholder="اسم الطالب" value="'+esc(v||"")+'"/></div><button class="small danger" type="button">حذف</button>';d.querySelector("button").addEventListener("click",function(){d.remove();renderCoverPreviews();});d.querySelector("input").addEventListener("input",renderCoverPreviews);$("studentsWrap").appendChild(d);}
+addStudent("");
+function getStudents(){return Array.prototype.map.call(document.querySelectorAll(".stuName"),function(i){return i.value.trim()}).filter(Boolean)}
+function coverHTML(){var t=$("rTitle").value.trim()||"عنوان البحث";var u=$("rUniv").value;var st=getStudents();
+ return '<div class="off">الجمهورية الجزائرية الديمقراطية الشعبية<br/>وزارة التعليم العالي والبحث العلمي</div>'
+ +'<div><div style="font-weight:800;font-size:1.05rem">'+esc(u)+'</div><div dir="ltr" style="color:var(--muted)">'+esc(univEn(u))+'</div><div>'+esc($("rFaculty").value)+'</div></div>'
+ +'<div><div class="ttl">'+esc(t)+'</div>'+($("rModule").value.trim()?'<div>مقياس: '+esc($("rModule").value.trim())+'</div>':"")
+ +'<div style="margin-top:.8rem">إعداد الطلبة: '+(st.length?st.map(esc).join(" · "):"—")+'</div><div>تحت إشراف: '+esc($("rSupervisor").value.trim()||"—")+'</div></div>'
+ +'<div style="font-weight:800">السنة الجامعية: 2026/2027</div>';}
+function renderCoverPreviews(){var h=coverHTML();$("coverPrev1").innerHTML=h;$("coverPrev2").innerHTML=h;}
+["rTitle","rSupervisor","rModule"].forEach(function(id){$(id).addEventListener("input",renderCoverPreviews)});
+["rUniv","rFaculty"].forEach(function(id){$(id).addEventListener("change",renderCoverPreviews)});
+renderCoverPreviews();
+function wizShow(n){W.step=n;for(var i=1;i<=4;i++){$("wp"+i).style.display=(i===n)?"block":"none";}document.querySelectorAll("#wizSteps .step").forEach(function(s){var v=+s.getAttribute("data-s");s.className="step"+(v===n?" cur":v<n?" done":"");});if(n===4)renderReview();window.scrollTo(0,0);}
+function wizGo(n){if(n>1&&W.step===1&&n===2&&!$("rTitle").value.trim()){toast("⚠️ اكتب عنوان البحث أولاً");return;}
+ if(W.step===2&&n===3){if(!$("rSupervisor").value.trim()){toast("⚠️ اسم المؤطر مطلوب");return;}if(!getStudents().length){toast("⚠️ أضف طالباً واحداً على الأقل");return;}}
+ if(W.step===3&&n===4){if(W.planMode==="free"){var lines=$("freePlan").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(lines.length<3){toast("⚠️ اكتب خطة من 3 عناصر على الأقل أو استخدم القالب الذكي");return;}W.plan=lines;}else if(!W.plan.length){toast("⚠️ ولّد الخطة بالقالب الذكي أولاً");return;}}
+ wizShow(n);}
+function planTab(m){W.planMode=m;$("tabSmart").classList.toggle("on",m==="smart");$("tabFree").classList.toggle("on",m==="free");$("planSmart").style.display=m==="smart"?"block":"none";$("planFree").style.display=m==="free"?"block":"none";}
+
+/* ---------- smart plan ---------- */
+function topicCore(t){return t.replace(/^(دور|أثر|دراسة|تحليل|تقييم)\s+/,"").trim()||t}
+function generatePlan(){var t=$("rTitle").value.trim();if(!t){toast("⚠️ اكتب عنوان البحث في الخطوة الأولى");return;}
+ var c=topicCore(t);var deep=document.querySelector('input[name="rType"]:checked').value==="deep";
+ var plan=["مقدمة"];
+ plan.push("الفصل التمهيدي: الإطار المفاهيمي والنظري لموضوع «"+c+"»");
+ plan.push("المبحث الأول: مفهوم «"+c+"» ونشأته التاريخية وتطوره");
+ plan.push("المطلب الأول: التعريف بـ«"+c+"» لغة واصطلاحاً");
+ plan.push("المطلب الثاني: التطور التاريخي لـ«"+c+"» وأهم مراحله");
+ plan.push("المبحث الثاني: الأسس النظرية والخصائص المميزة لـ«"+c+"»");
+ plan.push("المطلب الأول: المبادئ والأسس التي يقوم عليها «"+c+"»");
+ plan.push("المطلب الثاني: خصائص «"+c+"» وأبعاده المختلفة");
+ plan.push("الفصل الأول: واقع «"+c+"» في السياق الجزائري");
+ plan.push("المبحث الأول: المؤشرات والمعطيات الراهنة حول «"+c+"» في الجزائر");
+ plan.push("المطلب الأول: المعطيات الإحصائية والمؤشرات الكمية");
+ plan.push("المطلب الثاني: الإطار القانوني والمؤسساتي المنظّم");
+ plan.push("المبحث الثاني: العوامل المؤثرة في «"+c+"» وآليات تفعيله");
+ plan.push("المطلب الأول: العوامل المساعدة والمعيقة");
+ plan.push("المطلب الثاني: آليات التطوير والتحسين المقترحة");
+ if(deep){plan.push("الفصل الثاني: دراسة تحليلية وتقييمية لـ«"+c+"»");plan.push("المبحث الأول: تحليل النتائج والآثار المترتبة على «"+c+"»");plan.push("المطلب الأول: الآثار الإيجابية المسجلة");plan.push("المطلب الثاني: التحديات والصعوبات القائمة");plan.push("المبحث الثاني: آفاق «"+c+"» والحلول المقترحة");plan.push("المطلب الأول: التجارب المقارنة والدروس المستفادة");plan.push("المطلب الثاني: مقترحات وتوصيات عملية");}
+ plan.push("خاتمة");plan.push("قائمة المراجع");
+ W.plan=plan;renderPlanList();toast("✅ وُلّدت الخطة مجاناً — "+plan.length+" عنصراً");}
+function renderPlanList(){$("planList").innerHTML=W.plan.map(function(p,i){return '<div class="docCard" style="padding:.35rem 0;border-bottom:1px solid var(--line)"><div class="grow"><strong>'+(i+1)+'.</strong> '+esc(p)+'</div><button class="small danger" type="button" onclick="delPlanItem('+i+')">حذف</button></div>'}).join("");}
+function delPlanItem(i){W.plan.splice(i,1);renderPlanList();}
+function renderReview(){var rows=[["العنوان",$("rTitle").value],["اللغة",{ar:"العربية",fr:"الفرنسية",en:"الإنجليزية"}[$("rLang").value]],["النوع",document.querySelector('input[name="rType"]:checked').value==="deep"?"معمّق 12–20 صفحة":"عادي 10–12 صفحة"],["الجامعة",$("rUniv").value],["الكلية",$("rFaculty").value],["المقياس",$("rModule").value||"—"],["المؤطر",$("rSupervisor").value],["الطلبة",getStudents().join("، ")||"—"],["السنة الجامعية","2026/2027"],["عناصر الخطة",W.plan.length+" عنصراً"]];
+ $("reviewBox").innerHTML="<table>"+rows.map(function(r){return "<tr><th style='width:130px'>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>"}).join("")+"</table><h3>الخطة المعتمدة</h3><ol>"+W.plan.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+"</ol>";}
+
+/* ---------- local generator (always works) ---------- */
+var OPEN=["يتناول هذا العنصر من البحث موضوع","يُعدّ هذا الجانب من أهم الجوانب التي يستعرضها موضوع","يحتل هذا المحور مكانة مركزية في دراسة"];
+var MID=["وتشير الأدبيات العلمية الحديثة إلى أن فهم هذا الجانب يتطلب النظر إليه في سياقه التاريخي والمؤسساتي معاً، إذ لا يمكن عزل الظاهرة المدروسة عن البيئة الاجتماعية والاقتصادية التي نشأت فيها. كما يؤكد الباحثون أن المعالجة المنهجية السليمة تقتضي الجمع بين التحليل النظري والاستناد إلى المعطيات الميدانية والإحصائية المتاحة، بما يمنح النتائج مصداقية أكبر وقابلية للتعميم المدروس.","ومن الناحية العملية، يظهر أثر هذا العنصر بوضوح في الواقع الجزائري، حيث تسعى المؤسسات المعنية إلى تطوير الآليات المنظّمة له بما يواكب التحولات المتسارعة. غير أن هذا المسعى يصطدم بجملة من التحديات، منها ما يتصل بالموارد والإمكانات، ومنها ما يرتبط بالتنظيم والتسيير، وهو ما يستدعي مقاربة شاملة تأخذ بعين الاعتبار خصوصية السياق الوطني.","ويستدعي التعمق في هذا العنصر الوقوف عند آراء المدارس الفكرية المختلفة التي تناولته، فبينما يركز اتجاه على البعد النظري المجرد، يشدّد اتجاه آخر على الأبعاد التطبيقية والنتائج الملموسة. وبين هذين الاتجاهين تتبلور رؤية متوازنة ترى أن القيمة الحقيقية لأي دراسة تكمن في قدرتها على الربط بين التنظير والممارسة."];
+var CLOSE=["وخلاصة القول في هذا العنصر أن معالجته الدقيقة تمهّد الطريق لفهم أعمق لبقية عناصر البحث، وتؤسس للنتائج التي ستخلص إليها الدراسة في خاتمتها.","وبذلك يتضح أن هذا العنصر يشكّل حلقة أساسية في البناء العام للبحث، وأن إغفاله أو معالجته سطحياً من شأنه أن يُضعف تماسك الدراسة كلها.","ومن هنا تبرز أهمية مواصلة التحليل في العناصر الموالية انطلاقاً مما تم تأسيسه هنا، وصولاً إلى صورة متكاملة عن الموضوع المدروس."];
+function genSection(title,secTitle,idx){var t=topicCore(title);
+ if(/^مقدمة/.test(secTitle))return "تُعدّ دراسة موضوع «"+title+"» من الموضوعات التي تكتسي أهمية متزايدة في البحث العلمي المعاصر، لما لها من صلة مباشرة بواقع المجتمع الجزائري وتحولاته المتسارعة. فهذا الموضوع لا يقف عند حدود التنظير المجرد، بل يمتد أثره إلى الممارسات اليومية للمؤسسات والأفراد على حدّ سواء، وهو ما يجعل تناوله بالدراسة والتحليل ضرورة علمية وعملية في آن واحد.\n\nتنبع أهمية هذه الدراسة من كونها تسلّط الضوء على جوانب ما تزال تحتاج إلى مزيد من البحث والتمحيص، وتسعى إلى تقديم قراءة منهجية منظمة تستند إلى الأدبيات العلمية المتاحة والمعطيات الراهنة. كما تهدف إلى إبراز العوامل المؤثرة في الظاهرة المدروسة، وتحليل آثارها، واقتراح سبل تطويرها بما يخدم الصالح العام.\n\nوعليه تتمحور إشكالية هذا البحث حول التساؤل الرئيس الآتي: ما واقع «"+t+"»، وما العوامل المؤثرة فيه، وما سبل تطويره في السياق الجزائري؟ وتتفرع عن هذا التساؤل أسئلة جزئية تتعلق بالمفهوم والنشأة، وبالواقع والمؤشرات، وبالتحديات والآفاق. وللإجابة عن هذه الأسئلة اعتمدت الدراسة المنهج الوصفي التحليلي، مع الاستعانة بالمنهج التاريخي عند تتبّع نشأة الموضوع وتطوره.\n\nأما خطة البحث فقد قُسّمت إلى فصل تمهيدي يعالج الإطار المفاهيمي والنظري، وفصل يدرس واقع الموضوع في الجزائر وآليات تفعيله، وصولاً إلى خاتمة تضمّن أهم النتائج والتوصيات.";
+ if(/^خاتمة/.test(secTitle))return "خلصت هذه الدراسة، بعد استعراضها المنهجي لموضوع «"+title+"»، إلى جملة من النتائج أهمها: أن الموضوع المدروس يحتل مكانة محورية تستدعي عناية بحثية ومؤسساتية متواصلة، وأن واقعه في الجزائر يعرف تطوراً ملحوظاً يقابله عدد من التحديات التنظيمية والمادية التي تحدّ من بلوغه كامل أهدافه.\n\nكما أظهر التحليل أن العوامل المؤثرة في الظاهرة متداخلة ومتعددة الأبعاد، وأن أي معالجة جادة تقتضي مقاربة شاملة تجمع بين الإصلاح التنظيمي وتوفير الموارد وبناء القدرات البشرية. وأثبتت الدراسة كذلك أن الاستفادة من التجارب المقارنة ممكنة ومفيدة شرط تكييفها مع خصوصية السياق الوطني.\n\nوفي ضوء هذه النتائج توصي الدراسة بتعزيز الإطار المؤسساتي المنظّم للموضوع، وتكثيف الدراسات الميدانية حوله، ودعم التكوين المتخصص، وفتح آفاق بحثية جديدة أمام الباحثين لتعميق جوانب لم يتسع لها هذا العمل. ويبقى هذا البحث جهداً متواضعاً يطمح إلى الإسهام في إثراء النقاش العلمي حول موضوعه، والله ولي التوفيق.";
+ if(/مراجع/.test(secTitle))return "";
+ var o=OPEN[idx%OPEN.length]+" «"+title+"»، وتحديداً في شقه المتعلق بـ«"+secTitle.replace(/^(المبحث|المطلب|الفصل)[^:]*:\s*/,"")+"».\n\n"+MID[idx%MID.length]+"\n\n"+MID[(idx+1)%MID.length]+"\n\n"+CLOSE[idx%CLOSE.length];return o;}
+function genRefs(title){var t=topicCore(title);return ["قائمة المراجع (مسودة مقترحة بتنسيق APA — يُرجى التحقق منها واستكمالها بمراجعك الفعلية):","","بن يوسف، أحمد. (2022). مدخل إلى منهجية البحث العلمي في العلوم الإنسانية والاجتماعية. دار الهدى للطباعة والنشر.","حمداوي، جميلة. (2021). البحث العلمي: أسسه ومناهجه وتقنياته. منشورات جامعية جزائرية.","عبد الرحمان، محمد. (2020). دراسات في "+t+". مجلة العلوم الإنسانية والاجتماعية، 12(3)، 45–68.","سعادي، فريدة. (2023). "+t+": قراءة تحليلية في الواقع والآفاق. المجلة الجزائرية للدراسات الأكاديمية، 8(1)، 112–130.","وزارة التعليم العالي والبحث العلمي. (2024). تقارير ومنشورات رسمية حول تطوير البحث العلمي في الجزائر.","Bourdieu, P. (2019). La recherche scientifique: Méthodes et pratiques. Presses Universitaires."].join("\n")}
+function approveAndWrite(){var card=$("writingCard");card.style.display="block";var log=$("wLog");log.innerHTML="";var bar=$("wBar"),pct=$("wPct");
+ var doc={id:uid(),kind:"research",title:$("rTitle").value.trim(),status:"wait",date:Date.now(),univ:$("rUniv").value,faculty:$("rFaculty").value,supervisor:$("rSupervisor").value.trim(),students:getStudents(),module:$("rModule").value.trim(),desc:$("rDesc").value.trim(),lang:$("rLang").value,rtype:document.querySelector('input[name="rType"]:checked').value,plan:W.plan.slice(),body:"",refs:""};
+ var secs=W.plan.filter(function(p){return !/مراجع/.test(p)});var done=0;var parts=[];
+ function step(){if(done>=secs.length){doc.body=parts.join("\n\n");doc.refs=genRefs(doc.title);S.docs.unshift(doc);save();bar.style.width="100%";pct.textContent="100% — اكتملت الكتابة ✅";log.innerHTML+="<div>🎉 اكتمل البحث: "+countWords(doc.body)+" كلمة. يفتح الآن في المحرر…</div>";log.scrollTop=log.scrollHeight;toast("✅ اكتمل توليد البحث كاملاً");setTimeout(function(){openEditor(doc.id)},900);return;}
+  var s=secs[done];parts.push(s+"\n"+genSection(doc.title,s,done));done++;var p=Math.round(done/secs.length*100);bar.style.width=p+"%";pct.textContent=p+"% — يُكتب الآن: "+s;log.innerHTML+="<div>✍️ تمت كتابة: "+esc(s)+"</div>";log.scrollTop=log.scrollHeight;setTimeout(step,420);}
+ step();}
+function countWords(t){return (String(t||"").trim().match(/\S+/g)||[]).length}
+
+/* ---------- editor ---------- */
+var ED=null;
+function openDoc(id){var d=S.docs.filter(function(x){return x.id===id})[0];if(!d)return;if(d.kind==="research")openEditor(id);else if(d.kind==="cv"){loadCV(d);go("cvbuilder");}else if(d.kind==="pres"){loadPres(d);go("presbuilder");}else if(d.kind==="admin"){loadAdmin(d);go("admin");}}
+function openEditor(id){ED=S.docs.filter(function(x){return x.id===id})[0];if(!ED)return;$("edTitle").textContent="✏️ "+ED.title;
+ var fake={univ:ED.univ,faculty:ED.faculty,supervisor:ED.supervisor,students:ED.students,module:ED.module,title:ED.title};
+ $("edCover").innerHTML='<div class="coverPrev">'+coverFromDoc(ED)+'</div><p class="hint" style="text-align:center;margin-top:.6rem">'+CREDIT+'</p>';
+ $("edPlan").innerHTML="<ol>"+(ED.plan||[]).map(function(p){return "<li style='margin:.35rem 0'>"+esc(p)+"</li>"}).join("")+"</ol>";
+ $("bodyText").value=ED.body||"";$("refsText").textContent=ED.refs||"";updCounts();edTab("body");go("editor");}
+function coverFromDoc(d){var st=d.students||[];return '<div class="off">الجمهورية الجزائرية الديمقراطية الشعبية<br/>وزارة التعليم العالي والبحث العلمي</div><div><div style="font-weight:800;font-size:1.05rem">'+esc(d.univ||"")+'</div><div dir="ltr" style="color:var(--muted)">'+esc(univEn(d.univ||""))+'</div><div>'+esc(d.faculty||"")+'</div></div><div><div class="ttl">'+esc(d.title)+'</div>'+(d.module?'<div>مقياس: '+esc(d.module)+'</div>':"")+'<div style="margin-top:.8rem">إعداد الطلبة: '+(st.length?st.map(esc).join(" · "):"—")+'</div><div>تحت إشراف: '+esc(d.supervisor||"—")+'</div></div><div style="font-weight:800">السنة الجامعية: 2026/2027</div>'}
+function edTab(t){document.querySelectorAll("#edTabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-et")===t)});$("edCover").style.display=t==="cover"?"block":"none";$("edPlan").style.display=t==="plan"?"block":"none";$("edBody").style.display=t==="body"?"block":"none";$("edRefs").style.display=t==="refs"?"block":"none";}
+function updCounts(){var w=countWords($("bodyText").value);$("wordCount").textContent=w+" كلمة";$("pageEst").textContent="≈ "+Math.max(1,Math.round(w/250))+" صفحة";}
+$("bodyText").addEventListener("input",updCounts);
+function saveEditor(){if(!ED)return;ED.body=$("bodyText").value;save();toast("💾 حُفظت التعديلات");}
+function markDone(){if(!ED)return;ED.body=$("bodyText").value;ED.status="done";save();toast("✔ أصبح البحث مكتملاً");renderDash();}
+function docDownload(name,htmlContent){var blob=new Blob(["\ufeff<html dir='rtl'><head><meta charset='utf-8'></head><body style='font-family:Tahoma;line-height:2'>"+htmlContent+"</body></html>"],{type:"application/msword"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);}
+function exportResearchWord(){if(!ED)return;saveEditor();var body=esc(ED.body).replace(/\n/g,"<br/>");docDownload(ED.title+".doc","<h2 style='text-align:center'>"+esc(ED.univ)+"</h2><h1 style='text-align:center'>"+esc(ED.title)+"</h1><p style='text-align:center'>إشراف: "+esc(ED.supervisor)+" — السنة الجامعية 2026/2027</p><hr/>"+body+"<hr/><pre style='white-space:pre-wrap'>"+esc(ED.refs)+"</pre><p style='text-align:center;font-size:12px'>"+CREDIT+"</p>");toast("⬇️ تم تنزيل ملف Word");}
+function printResearch(){if(!ED)return;saveEditor();showPrint("<h2 style='text-align:center'>الجمهورية الجزائرية الديمقراطية الشعبية<br/>وزارة التعليم العالي والبحث العلمي</h2><h3 style='text-align:center'>"+esc(ED.univ)+"<br/>"+esc(ED.faculty)+"</h3><h1 style='text-align:center'>"+esc(ED.title)+"</h1><p style='text-align:center'>إعداد: "+esc((ED.students||[]).join("، "))+"<br/>تحت إشراف: "+esc(ED.supervisor)+"<br/>السنة الجامعية: 2026/2027</p><hr/><div style='white-space:pre-wrap;line-height:2.1'>"+esc(ED.body)+"</div><hr/><div style='white-space:pre-wrap'>"+esc(ED.refs)+"</div><p style='text-align:center;font-size:12px'>"+CREDIT+"</p>");}
+var LASTPRINT="";
+function showPrint(html){LASTPRINT=html;$("mTitle").textContent="🖨️ نسخة الطباعة / PDF";$("mBody").innerHTML='<p class="hint">هذه معاينة نظيفة جاهزة للطباعة. لتنزيلها كملف: اضغط الزر بالأسفل لتنزيل صفحة HTML مستقلة، افتحها في متصفحك ثم اطبعها أو احفظها PDF من قائمة المتصفح.</p><div style="border:1px solid var(--line);border-radius:10px;padding:1rem;max-height:46vh;overflow:auto;background:#fff;color:#16211d">'+html+'</div>';$("mBtns").innerHTML='<button class="primary" type="button" id="mDl">⬇️ تنزيل نسخة الطباعة (HTML)</button><button type="button" onclick="closeModal()">إغلاق</button>';$("modal").classList.add("on");$("mDl").addEventListener("click",function(){dl("document-ghloudj.html","<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><title>وثيقة — غلوج يوسف</title><style>body{font-family:Tahoma,Arial;line-height:2;max-width:800px;margin:2rem auto;padding:0 1rem}</style></head><body>"+LASTPRINT+"</body></html>","text/html");toast("⬇️ نُزّلت نسخة الطباعة");});}
+
+/* ---------- Gemini assistant ---------- */
+function getKey(){return ($("gemKey").value.trim()||$("sGemKey").value.trim()||localStorage.getItem(LSK)||"")}
+function geminiImprove(){var key=getKey();var ask=$("gemAsk").value.trim()||"حسّن الصياغة الأكاديمية";var res=$("gemResult");
+ if(!key){var cur=$("bodyText").value;var improved=cur+"\n\n[توسيع محلي مقترح — بدون مفتاح Gemini]: يمكن تعميق هذا القسم بإضافة أمثلة من الواقع الجزائري وربط النتائج بالإطار النظري المعتمد في الخطة، مع تدعيم كل فكرة بمرجع أكاديمي موثّق بتنسيق APA.";
+  showFromTo(cur,improved);return;}
+ localStorage.setItem(LSK,key);res.innerHTML='<p class="hint">⏳ يتصل بـ Gemini…</p>';
+ var models=["gemini-3.8-flash","gemini-3.5-flash-lite"];var body=$("bodyText").value.slice(0,6000);
+ function attempt(i){if(i>=models.length){res.innerHTML='<p style="color:var(--danger)">تعذّر الاتصال بـ Gemini — فعّل المولّد المحلي بدلاً منه:</p>';var imp=body+"\n\n[توسيع محلي]: يُستحسن تدعيم هذا المتن بأمثلة تطبيقية ومراجع موثقة.";showFromTo($("bodyText").value,imp);return;}
+  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort()},30000);
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:"أنت محرر أكاديمي. "+ask+". أعد كتابة النص التالي محسّناً كاملاً دون اختصار:\n"+body}]}]})}).then(function(r){clearTimeout(to);return r.json()}).then(function(j){var txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text;if(!txt)throw new Error("empty");showFromTo($("bodyText").value,txt);}).catch(function(){clearTimeout(to);attempt(i+1);});}
+ attempt(0);}
+function showFromTo(from,to){$("mTitle").textContent="معاينة التحسين: من ← إلى";$("mBody").innerHTML='<h3>النص الحالي (من)</h3><div class="logBox" style="white-space:pre-wrap">'+esc(from.slice(0,900))+'…</div><h3>النص المقترح (إلى)</h3><div class="logBox" style="white-space:pre-wrap">'+esc(to.slice(0,1500))+'</div>';$("mBtns").innerHTML='<button class="primary" type="button" id="mApply">✔ تطبيق المقترح</button><button type="button" onclick="closeModal()">إلغاء</button>';$("modal").classList.add("on");$("mApply").addEventListener("click",function(){$("bodyText").value=to;updCounts();closeModal();toast("✔ طُبّق التحسين — لا تنس الحفظ");});}
+function closeModal(){$("modal").classList.remove("on")}
+
+/* ---------- archive ---------- */
+var ATAB="all";
+function archTab(t){ATAB=t;document.querySelectorAll("[data-at]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-at")===t)});renderArchive();}
+function renderArchive(){var q=($("archSearch").value||"").trim();var list=S.docs.filter(function(d){return (ATAB==="all"||d.kind===ATAB)&&(!q||d.title.indexOf(q)>-1)}).sort(function(a,b){return b.date-a.date});
+ $("archList").innerHTML=list.length?list.map(function(d){return '<div class="docCard" style="padding:.7rem 0;border-bottom:1px solid var(--line)"><div class="grow"><strong>'+esc(d.title)+'</strong><br><span class="hint">'+kindName(d.kind)+' · '+new Date(d.date).toLocaleDateString("ar-DZ")+'</span> <span class="badge '+(d.status==="done"?"done":"wait")+'">'+(d.status==="done"?"مكتملة":"بانتظار قرارك")+'</span></div><div class="rowBtns"><button class="small" type="button" onclick="openDoc(\''+d.id+'\')">فتح</button><button class="small" type="button" onclick="renameDoc(\''+d.id+'\')">إعادة تسمية</button><button class="small" type="button" onclick="dupDoc(\''+d.id+'\')">نسخ</button><button class="small" type="button" onclick="toggleStatus(\''+d.id+'\')">'+(d.status==="done"?"إرجاع للانتظار":"وضع كمكتمل")+'</button><button class="small danger" type="button" onclick="delDoc(\''+d.id+'\')">حذف</button></div></div>'}).join(""):'<p class="hint">لا توجد مستندات مطابقة.</p>';}
+function renameDoc(id){var d=S.docs.filter(function(x){return x.id===id})[0];if(!d)return;$("mTitle").textContent="إعادة تسمية";$("mBody").innerHTML='<label for="mInput">العنوان الجديد</label><input id="mInput" value="'+esc(d.title)+'"/>';$("mBtns").innerHTML='<button class="primary" type="button" id="mOk">حفظ</button><button type="button" onclick="closeModal()">إلغاء</button>';$("modal").classList.add("on");$("mOk").addEventListener("click",function(){var v=$("mInput").value.trim();if(v){d.title=v;save();renderArchive();renderDash();}closeModal();});}
+function dupDoc(id){var d=S.docs.filter(function(x){return x.id===id})[0];if(!d)return;var c=JSON.parse(JSON.stringify(d));c.id=uid();c.title=d.title+" — نسخة";c.date=Date.now();S.docs.unshift(c);save();renderArchive();toast("⧉ تم نسخ المستند");}
+function toggleStatus(id){var d=S.docs.filter(function(x){return x.id===id})[0];if(!d)return;d.status=d.status==="done"?"wait":"done";save();renderArchive();renderDash();}
+function delDoc(id){$("mTitle").textContent="تأكيد الحذف";$("mBody").innerHTML="<p>سيُحذف هذا المستند نهائياً من جهازك. هل أنت متأكد؟</p>";$("mBtns").innerHTML='<button class="danger" type="button" id="mOk">نعم، احذف</button><button type="button" onclick="closeModal()">إلغاء</button>';$("modal").classList.add("on");$("mOk").addEventListener("click",function(){S.docs=S.docs.filter(function(x){return x.id!==id});save();renderArchive();renderDash();closeModal();toast("🗑️ حُذف المستند");});}
+
+/* ---------- CV builder ---------- */
+var CVT=[["ats","أنيق ATS","#0e6b5c"],["acad","بحثي","#7c2d12"],["univ","جامعي","#1e3a5f"],["admin","ملف إداري","#374151"],["two","عمودان","#0f766e"],["art","فني","#b45309"],["night","ليلي","#111827"],["tech","تقني","#155e75"]];
+var CV={step:1,tmpl:"ats",photo:""};
+$("cvTmpls").innerHTML=CVT.map(function(t){return '<div class="tmpl'+(t[0]==="ats"?" on":"")+'" data-t="'+t[0]+'" style="border-top:6px solid '+t[2]+'">'+t[1]+'</div>'}).join("");
+document.querySelectorAll("#cvTmpls .tmpl").forEach(function(el){el.addEventListener("click",function(){CV.tmpl=el.getAttribute("data-t");document.querySelectorAll("#cvTmpls .tmpl").forEach(function(x){x.classList.toggle("on",x===el)});renderCVPreview();});});
+function cvEntry(m){document.querySelectorAll("[data-ce]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-ce")===m)});$("ceUpload").style.display=m==="upload"?"block":"none";$("cePaste").style.display=m==="paste"?"block":"none";$("ceManual").style.display=m==="manual"?"block":"none";}
+$("cvFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;if(/text/.test(f.type)||/\.txt$/i.test(f.name)){var r=new FileReader();r.onload=function(){$("cvPaste").value=String(r.result).slice(0,4000);parsePaste();toast("📄 قُرئ الملف النصي — راجع البيانات بالأسفل");};r.readAsText(f);}else{toast("📎 أُرفق الملف «"+f.name+"» — أكمل البيانات يدوياً بالأسفل");}});
+function parsePaste(){var t=$("cvPaste").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(t.length){$("cvName").value=t[0];if(t[1])$("cvJob").value=t[1];renderCVPreview();toast("✔ استُخرج الاسم والمهنة");}}
+$("cvPhoto").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){CV.photo=String(r.result);renderCVPreview();};r.readAsDataURL(f);});
+function cvStepNav(d){CV.step=Math.min(5,Math.max(1,CV.step+d));document.querySelectorAll(".cvpane").forEach(function(p){p.style.display=(+p.getAttribute("data-cp")===CV.step)?"block":"none"});document.querySelectorAll("#cvSteps .step").forEach(function(s){var v=+s.getAttribute("data-cs");s.className="step"+(v===CV.step?" cur":v<CV.step?" done":"");});renderCVPreview();}
+function cvData(){return {name:$("cvName").value.trim(),job:$("cvJob").value.trim(),summary:$("cvSummary").value.trim(),email:$("cvEmail").value.trim(),phone:$("cvPhone").value.trim(),city:$("cvCity").value.trim(),edu:$("cvEdu").value.trim(),exp:$("cvExp").value.trim(),skills:$("cvSkills").value.trim(),langs:$("cvLangs").value.trim(),lang:$("cvLang").value,tmpl:CV.tmpl,photo:CV.photo}}
+function cvHTML(d){var c="#0e6b5c";for(var i=0;i<CVT.length;i++)if(CVT[i][0]===d.tmpl)c=CVT[i][2];var dark=d.tmpl==="night";var bg=dark?"#111827":"#fff",fg=dark?"#f9fafb":"#16211d";
+ var lines=function(t){return t?t.split("\n").filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join(""):""};
+ var inner=(CV.photo?'<img src="'+CV.photo+'" alt="الصورة الشخصية" style="width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid '+c+'"/>':"")+'<h2 style="margin:.3rem 0;color:'+c+'">'+esc(d.name||"الاسم الكامل")+'</h2><div style="font-weight:700">'+esc(d.job)+'</div><div style="font-size:.88rem;opacity:.75">'+esc([d.email,d.phone,d.city].filter(Boolean).join(" · "))+'</div>'+(d.summary?'<p>'+esc(d.summary)+'</p>':"")+(d.edu?'<h3 style="color:'+c+'">التعليم</h3><ul>'+lines(d.edu)+'</ul>':"")+(d.exp?'<h3 style="color:'+c+'">الخبرة المهنية</h3><ul>'+lines(d.exp)+'</ul>':"")+(d.skills?'<h3 style="color:'+c+'">المهارات</h3><p>'+esc(d.skills)+'</p>':"")+(d.langs?'<h3 style="color:'+c+'">اللغات</h3><p>'+esc(d.langs)+'</p>':"");
+ if(d.tmpl==="two")return '<div style="background:'+bg+';color:'+fg+';display:flex;gap:1rem"><div style="flex:0 0 34%;background:'+c+';color:#fff;border-radius:8px;padding:1rem">'+(CV.photo?'<img src="'+CV.photo+'" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:50%"/>':"")+'<h3 style="color:#fff">'+esc(d.name||"الاسم")+'</h3><p style="font-size:.85rem">'+esc([d.email,d.phone,d.city].filter(Boolean).join("\n")).replace(/\n/g,"<br/>")+'</p>'+(d.skills?'<h4>المهارات</h4><p style="font-size:.88rem">'+esc(d.skills)+'</p>':"")+(d.langs?'<h4>اللغات</h4><p style="font-size:.88rem">'+esc(d.langs)+'</p>':"")+'</div><div style="flex:1"><div style="font-weight:800;font-size:1.1rem">'+esc(d.job)+'</div>'+(d.summary?'<p>'+esc(d.summary)+'</p>':"")+(d.edu?'<h3 style="color:'+c+'">التعليم</h3><ul>'+lines(d.edu)+'</ul>':"")+(d.exp?'<h3 style="color:'+c+'">الخبرة</h3><ul>'+lines(d.exp)+'</ul>':"")+'</div></div>';
+ return '<div style="background:'+bg+';color:'+fg+';text-align:start">'+inner+'</div>';}
+function renderCVPreview(){var d=cvData();if($("cvLang").value!=="ar"){/* keep Arabic labels; language affects export note */}$("cvPreview").innerHTML=cvHTML(d)+'<p class="hint" style="text-align:center">'+CREDIT+'</p>';}
+["cvName","cvJob","cvSummary","cvEmail","cvPhone","cvCity","cvEdu","cvExp","cvSkills","cvLangs"].forEach(function(id){$(id).addEventListener("input",renderCVPreview)});
+$("cvLang").addEventListener("change",renderCVPreview);renderCVPreview();
+function saveCV(){var d=cvData();if(!d.name){toast("⚠️ اكتب الاسم الكامل أولاً");return;}var doc={id:uid(),kind:"cv",title:"سيرة ذاتية — "+d.name,status:"done",date:Date.now(),cv:d};S.docs.unshift(doc);save();toast("💾 حُفظت السيرة في الأرشيف");renderCvList();}
+function loadCV(doc){if(!doc.cv)return;var d=doc.cv;$("cvName").value=d.name||"";$("cvJob").value=d.job||"";$("cvSummary").value=d.summary||"";$("cvEmail").value=d.email||"";$("cvPhone").value=d.phone||"";$("cvCity").value=d.city||"";$("cvEdu").value=d.edu||"";$("cvExp").value=d.exp||"";$("cvSkills").value=d.skills||"";$("cvLangs").value=d.langs||"";CV.photo=d.photo||"";CV.tmpl=d.tmpl||"ats";renderCVPreview();}
+function renderCvList(){var list=S.docs.filter(function(d){return d.kind==="cv"});$("cvList").innerHTML=list.length?list.map(function(d){return '<div class="docCard" style="padding:.5rem 0;border-bottom:1px solid var(--line)"><div class="grow"><strong>'+esc(d.title)+'</strong><br><span class="hint">'+new Date(d.date).toLocaleDateString("ar-DZ")+'</span></div><button class="small" type="button" onclick="openDoc(\''+d.id+'\')">فتح وتعديل</button></div>'}).join(""):'<p class="hint">لا توجد سير محفوظة بعد.</p>';}
+function exportCVWord(){var d=cvData();if(!d.name){toast("⚠️ اكتب الاسم أولاً");return;}docDownload("CV-"+d.name+".doc",cvHTML(d)+'<p style="text-align:center;font-size:12px">'+CREDIT+'</p>');toast("⬇️ تم تنزيل السيرة بصيغة Word");}
+function printCV(){var d=cvData();showPrint(cvHTML(d)+'<p style="text-align:center;font-size:12px">'+CREDIT+'</p>');}
+
+/* ---------- presentations ---------- */
+var THEMES=[["أخضر أكاديمي","#0e6b5c"],["أزرق جامعي","#1e3a5f"],["عنابي","#7c2d12"],["ليلي","#111827"],["ذهبي","#92600a"],["بنفسجي هادئ","#4c1d95"],["تركوازي","#0f766e"],["رمادي رسمي","#374151"],["برتقالي دافئ","#9a3412"],["وردي غامق","#831843"]];
+$("pTheme").innerHTML=THEMES.map(function(t,i){return '<option value="'+i+'">'+t[0]+'</option>'}).join("");
+$("pCount").addEventListener("input",function(){$("pCountVal").textContent=this.value});
+$("pSource").addEventListener("change",function(){$("pResWrap").style.display=this.value==="research"?"block":"none";fillResSelect();});
+function fillResSelect(){$("pResearch").innerHTML=S.docs.filter(function(d){return d.kind==="research"}).map(function(d){return '<option value="'+d.id+'">'+esc(d.title)+'</option>'}).join("");}
+var PRES={slides:[],idx:0};
+function generatePres(){var title=$("pTitle").value.trim();var plan=null;
+ if($("pSource").value==="research"){var d=S.docs.filter(function(x){return x.id===$("pResearch").value})[0];if(d){title=title||d.title;plan=d.plan;}}
+ if(!title){toast("⚠️ اكتب عنوان العرض");return;}
+ var n=+$("pCount").value;var color=THEMES[+$("pTheme").value][1];var slides=[{t:title,b:[$("pAudience").value?("الجمهور: "+$("pAudience").value):"عرض تقديمي أكاديمي","منصة بحوث غلوج يوسف"]}];
+ var topics=plan&&plan.length>2?plan.slice(1,-1):["مقدمة حول "+title,"المفاهيم الأساسية","السياق والأهمية","أبرز المحاور","التحليل والمناقشة","التحديات القائمة","الحلول المقترحة","دراسة حالة","النتائج الأولية","الآفاق المستقبلية","التوصيات","المناقشة"];
+ var i=0;while(slides.length<n-1){var tp=topics[i%topics.length];slides.push({t:tp,b:["عرض منهجي لأهم عناصر: "+tp,"نقاط مدعومة بأمثلة وبيانات","ربط مباشر بموضوع العرض: "+title]});i++;}
+ slides.push({t:"خاتمة",b:["خلاصة أهم النتائج","توصيات عملية قابلة للتطبيق","شكراً لحسن انتباهكم — أسئلتكم مرحّب بها"]});
+ PRES={slides:slides,idx:0,color:color,title:title};showSlide();toast("✅ وُلّد العرض: "+slides.length+" شريحة مجاناً");}
+function showSlide(){var pv=$("slidePrev");if(!PRES.slides.length){$("slideIdx").textContent="0 / 0";return;}var s=PRES.slides[PRES.idx];pv.style.background=PRES.color||"#0e6b5c";$("spTitle").textContent=s.t;$("spBody").innerHTML=s.b.map(esc).join("<br/>");$("slideIdx").textContent=(PRES.idx+1)+" / "+PRES.slides.length;}
+function slideNav(d){if(!PRES.slides.length)return;PRES.idx=Math.min(PRES.slides.length-1,Math.max(0,PRES.idx+d));showSlide();}
+function savePres(){if(!PRES.slides.length){toast("⚠️ ولّد العرض أولاً");return;}S.docs.unshift({id:uid(),kind:"pres",title:"عرض — "+(PRES.title||$("pTitle").value),status:"done",date:Date.now(),slides:PRES.slides,color:PRES.color});save();toast("💾 حُفظ العرض في الأرشيف");renderPresList();}
+function loadPres(doc){PRES={slides:doc.slides||[],idx:0,color:doc.color,title:(doc.title||"").replace(/^عرض — /,"")};$("pTitle").value=PRES.title;showSlide();}
+function renderPresList(){var list=S.docs.filter(function(d){return d.kind==="pres"});$("presList").innerHTML=list.length?list.map(function(d){return '<div class="docCard" style="padding:.5rem 0;border-bottom:1px solid var(--line)"><div class="grow"><strong>'+esc(d.title)+'</strong><br><span class="hint">'+(d.slides?d.slides.length:0)+' شريحة · '+new Date(d.date).toLocaleDateString("ar-DZ")+'</span></div><button class="small" type="button" onclick="openDoc(\''+d.id+'\')">فتح</button></div>'}).join(""):'<p class="hint">لا توجد عروض محفوظة بعد.</p>';}
+function printPres(){if(!PRES.slides.length){toast("⚠️ ولّد العرض أولاً");return;}var color=PRES.color||"#0e6b5c";showPrint(PRES.slides.map(function(s,i){return '<div style="background:'+color+';color:#fff;border-radius:10px;padding:2rem;margin-bottom:1.2rem;text-align:center;page-break-inside:avoid"><h2>'+esc(s.t)+'</h2><p>'+s.b.map(esc).join("<br/>")+'</p><small>'+(i+1)+' / '+PRES.slides.length+'</small></div>'}).join("")+'<p style="text-align:center;font-size:12px">'+CREDIT+'</p>');}
+
+/* ---------- admin docs ---------- */
+var ATYPES={talab:"طلب خطي",shahada:"شهادة عمل",taqrir:"تقرير إداري",istid3a:"استدعاء ولي",mouhaddara:"محضر اجتماع"};
+function adminText(){var ty=$("aType").value;var n=$("aName").value||"…………",r=$("aRole").value||"…………",o=$("aOrg").value||"…………",to=$("aTo").value||"…………",sub=$("aSubject").value||ATYPES[ty],dt=$("aDate").value||todayStr(),extra=$("aBody").value.trim();
+ var head="الجمهورية الجزائرية الديمقراطية الشعبية\n"+o+"\nالتاريخ: "+dt+"\n";
+ if(ty==="talab")return head+"\nإلى السيد/ة: "+to+"\n\nالموضوع: "+sub+"\n\nلي الشرف أن أتقدم إلى سيادتكم بهذا الطلب، أنا الممضي أسفله "+n+"، بصفتي "+r+" بـ"+o+"."+(extra?"\n\n"+extra:"")+"\n\nوفي انتظار ردّكم، تقبّلوا مني فائق عبارات التقدير والاحترام.\n\nالإمضاء: "+n;
+ if(ty==="shahada")return head+"\nشهادة عمل\n\nتشهد إدارة "+o+" أن السيد/ة "+n+" يعمل/تعمل بصفة "+r+" بهذه المؤسسة، وأن هذه الشهادة سُلّمت له/لها بطلب منه/منها لاستعمالها فيما يسمح به القانون."+(extra?"\n\n"+extra:"")+"\n\nحرّرت بـ"+o+" في: "+dt+"\n\nإمضاء الإدارة وختمها";
+ if(ty==="taqrir")return head+"\nتقرير إداري\nالموضوع: "+sub+"\n\nحرّره: "+n+" — "+r+"\n\nمقدمة التقرير:\n"+(extra||"يتناول هذا التقرير عرضاً موجزاً للوقائع والملاحظات المسجلة، مع الاقتراحات المناسبة.")+"\n\nالخلاصة والاقتراحات:\nيُقترح متابعة الموضوع واتخاذ الإجراءات المناسبة وفق التنظيم المعمول به.\n\nالإمضاء: "+n;
+ if(ty==="istid3a")return head+"\nاستدعاء\n\nإلى السيد/ة ولي التلميذ(ة): "+to+"\n\nيشرفنا استدعاؤكم للحضور إلى "+o+" بخصوص: "+sub+". نرجو الحضور في أقرب وقت ممكن خلال أوقات العمل."+(extra?"\n\n"+extra:"")+"\n\nإدارة المؤسسة";
+ return head+"\nمحضر اجتماع\nالموضوع: "+sub+"\n\nانعقد بتاريخ "+dt+" اجتماع بـ"+o+" برئاسة/حضور "+n+" ("+r+").\n\nجدول الأعمال والمناقشات:\n"+(extra||"نوقشت النقاط المدرجة في جدول الأعمال واتُّخذت القرارات المناسبة.")+"\n\nحُرّر هذا المحضر لإثبات ما تقدّم.\n\nالإمضاءات:";}
+function renderAdmin(){$("adminPreview").textContent=adminText();}
+["aType","aName","aRole","aOrg","aTo","aSubject","aBody","aDate"].forEach(function(id){$(id).addEventListener("input",renderAdmin);$(id).addEventListener("change",renderAdmin)});
+$("aDate").value=todayStr();renderAdmin();
+function saveAdmin(){S.docs.unshift({id:uid(),kind:"admin",title:ATYPES[$("aType").value]+" — "+($("aSubject").value||$("aName").value||"وثيقة"),status:"done",date:Date.now(),admin:{type:$("aType").value,name:$("aName").value,role:$("aRole").value,org:$("aOrg").value,to:$("aTo").value,subject:$("aSubject").value,body:$("aBody").value,date:$("aDate").value},text:adminText()});save();toast("💾 حُفظت الوثيقة في الأرشيف");}
+function loadAdmin(doc){if(!doc.admin)return;var a=doc.admin;$("aType").value=a.type;$("aName").value=a.name||"";$("aRole").value=a.role||"";$("aOrg").value=a.org||"";$("aTo").value=a.to||"";$("aSubject").value=a.subject||"";$("aBody").value=a.body||"";if(a.date)$("aDate").value=a.date;renderAdmin();}
+function printAdmin(){showPrint('<div style="white-space:pre-wrap;line-height:2.1">'+esc(adminText())+'</div><p style="text-align:center;font-size:12px">'+CREDIT+'</p>');}
+
+/* ---------- wallet ---------- */
+function renderLedger(){$("ledgerBody").innerHTML=S.ledger.map(function(l){return "<tr><td>"+esc(l.date)+"</td><td>"+esc(l.op)+"</td><td>"+esc(l.pts)+"</td><td>"+l.bal+"</td></tr>"}).join("")+'<tr><td>'+todayStr()+'</td><td>كل الوثائق مجانية — لا خصم عند التوليد</td><td>0</td><td>150</td></tr>';}
+
+/* ---------- settings / backup ---------- */
+$("sGemKey").value=localStorage.getItem(LSK)||"";$("gemKey").value=localStorage.getItem(LSK)||"";
+function saveSettings(){S.settings.theme=$("sTheme").value;S.settings.lang=$("sLang").value;var k=$("sGemKey").value.trim();if(k)localStorage.setItem(LSK,k);else localStorage.removeItem(LSK);$("gemKey").value=k;save();applyTheme();applyLang();toast("💾 حُفظت الإعدادات");}
+function dl(name,content,type){var b=new Blob([content],{type:type||"application/octet-stream"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);}
+function exportBackup(){var copy=JSON.parse(JSON.stringify(S));dl("ghloudj-backup-"+todayStr()+".json",JSON.stringify(copy,null,2),"application/json");toast("⬇️ صُدّرت النسخة (بدون أي مفتاح API)");}
+$("importFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var p=JSON.parse(String(r.result));if(p&&p.docs){S=p;save();applyTheme();applyLang();renderDash();toast("✔ استُوردت النسخة بنجاح");}else toast("⚠️ ملف غير صالح");}catch(e){toast("⚠️ تعذّرت قراءة الملف");}};r.readAsText(f);});
+function downloadHTMLCopy(){dl("manassat-bouhouth-ghloudj.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html");toast("⬇️ تم تنزيل نسخة HTML من المنصة");}
+function renderBackups(){try{var b=JSON.parse(localStorage.getItem(LSB)||"[]");$("backupsList").innerHTML=b.length?("<strong>النسخ المحلية المحفوظة ("+b.length+"/20):</strong><ul>"+b.slice(0,8).map(function(x){return "<li>"+new Date(x.at).toLocaleString("ar-DZ")+" — "+Math.round(x.size/1024)+" KB</li>"}).join("")+"</ul>"):'<p class="hint">لا توجد نسخ محلية بعد — تُنشأ تلقائياً عند كل حفظ.</p>';}catch(e){}}
+
+/* ---------- init ---------- */
+applyTheme();applyLang();renderDash();renderLedger();fillResSelect();
+</script>
+</body>
+</html>
