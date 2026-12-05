@@ -6,9 +6,16 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
 <title>بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية</title>
+<meta name="description" content="بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية: إنشاء البحوث والسير الذاتية والعروض التقديمية والوثائق الإدارية مجانًا. إعداد الأستاذ غلوج يوسف.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية">
+<meta property="og:description" content="بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية: إنشاء البحوث والسير الذاتية والعروض التقديمية والوثائق الإدارية مجانًا. إعداد الأستاذ غلوج يوسف.">
+<meta property="og:url" content="https://terreyoucef-hue.github.io/bouhouth-ghloudj-youssef/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"بحوث غلوج يوسف — منصة الوثائق الأكاديمية الذكية","url":"https://terreyoucef-hue.github.io/bouhouth-ghloudj-youssef/","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"DZD"}}</script>
 <style>
 :root{--bg:#f4f6f5;--surface:#ffffff;--surface2:#eef3f1;--ink:#16211d;--muted:#5b6b64;--line:#dbe4e0;--brand:#0e6b5c;--brand2:#0a4f43;--accent:#c98a1b;--accentBg:#fdf3dd;--danger:#b42318;--ok:#067647;--radius:14px;--shadow:0 2px 14px rgba(10,60,50,.08)}
-[data-theme="dark"]{--bg:#0d1512;--surface:#16211c;--surface2:#1d2b24;--ink:#e8f0ec;--muted:#9db3a8;--line:#2b3d34;--brand:#2ea88f;--brand2:#57c4ab;--accent:#e3a93c;--accentBg:#2c2410;--shadow:0 2px 14px rgba(0,0,0,.4)}
+[data-theme="dark"]{--bg:#0d1512;--surface:#16211c;--surface2:#1d2b24;--ink:#e8f0ec;--muted:#9db3a8;--line:#2b3d34;--brand:#2ea88f;--brand2:#57c4ab;--accent:#e3a93c;--accentBg:#2c2410;--danger:#F97066;--shadow:0 2px 14px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
@@ -99,6 +106,23 @@ input[type=range]{padding:0}
 @media print{body{background:#fff}.topbar,.sidebar,.noPrint{display:none!important}.main{padding:0}.view{display:none!important}#printView{display:block!important}}
 #printView{display:none}
 </style>
+
+<style>
+/* ===== تحسينات وصول وانتقالات أصلية — مجموعة D ===== */
+button,a{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,opacity .18s ease}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #0e6b5c;outline-offset:2px}
+@keyframes ghlFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view.on{animation:ghlFade .45s ease both}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+[data-theme="dark"] button.primary{color:#04150F}
+[data-theme="dark"] .toast{color:#04150F}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -124,6 +148,7 @@ input[type=range]{padding:0}
   <button class="navbtn" data-nav="press" type="button">🎞️ <span data-i18n="press">العروض التقديمية</span></button>
   <button class="navbtn" data-nav="admin" type="button">🏛️ <span data-i18n="admin">الوثائق الإدارية</span></button>
   <button class="navbtn" data-nav="wallet" type="button">👛 <span data-i18n="wallet">المحفظة</span></button>
+  <button class="navbtn" data-nav="notebook" type="button">📓 <span data-i18n="nb">دفتر المعرفة</span></button>
   <button class="navbtn" data-nav="settings" type="button">⚙️ <span data-i18n="settings">الإعدادات</span></button>
   <button class="navbtn" data-nav="help" type="button">❓ <span data-i18n="help">المساعدة</span></button>
 </nav>
@@ -133,7 +158,7 @@ input[type=range]{padding:0}
 <!-- ===== Dashboard ===== -->
 <section class="view on" id="v-dashboard">
   <div class="card welcome">
-    <h1>مرحباً بك في منصة بحوث غلوج يوسف 👋</h1>
+    <h1>مرحباً بك في منصة بحوث غلوج يوسف </h1>
     <p>أنشئ بحوثاً جامعية كاملة بالعربية الأكاديمية، وسيراً ذاتية، وعروضاً تقديمية، ووثائق إدارية — <strong>مجاناً بالكامل وبلا حدود</strong>، مع توليد محلي يعمل فوراً على جهازك.</p>
     <div class="rowBtns">
       <button class="gold" type="button" onclick="startResearch()">📝 إنشاء بحث جديد</button>
@@ -148,15 +173,15 @@ input[type=range]{padding:0}
     <div class="card stat"><div class="num" id="stDone">0</div><div class="lbl">مكتملة</div></div>
   </div>
   <div class="grid2">
-    <div class="card"><h2 style="margin-top:0">📊 مستنداتي حسب النوع — آخر 8 أسابيع</h2><div id="chart1"></div></div>
-    <div class="card"><h2 style="margin-top:0">⭐ النقاط المنفقة حسب النوع</h2><div id="chart2"></div><p class="hint">كل الوثائق في هذه المنصة مجانية: المنفق دائماً 0 نقطة، ولا يُخصم أي رصيد عند التوليد.</p></div>
+    <div class="card"><h2 style="margin-top:0"> مستنداتي حسب النوع — آخر 8 أسابيع</h2><div id="chart1"></div></div>
+    <div class="card"><h2 style="margin-top:0"> النقاط المنفقة حسب النوع</h2><div id="chart2"></div><p class="hint">كل الوثائق في هذه المنصة مجانية: المنفق دائماً 0 نقطة، ولا يُخصم أي رصيد عند التوليد.</p></div>
   </div>
-  <div class="card"><h2 style="margin-top:0">🕘 أحدث المستندات</h2><div id="latestList"></div></div>
+  <div class="card"><h2 style="margin-top:0"> أحدث المستندات</h2><div id="latestList"></div></div>
 </section>
 
 <!-- ===== Research wizard ===== -->
 <section class="view" id="v-wizard">
-  <h1>📝 إنشاء بحث جديد</h1>
+  <h1> إنشاء بحث جديد</h1>
   <div class="steps" id="wizSteps">
     <div class="step cur" data-s="1">1 · الموضوع</div>
     <div class="step" data-s="2">2 · صفحة الغلاف</div>
@@ -216,7 +241,7 @@ input[type=range]{padding:0}
 
   <div class="wizpane" id="wp4" style="display:none">
     <div class="card">
-      <h2 style="margin-top:0">🔍 مراجعة البحث قبل الكتابة</h2>
+      <h2 style="margin-top:0"> مراجعة البحث قبل الكتابة</h2>
       <div id="reviewBox"></div>
       <p><strong>التكلفة:</strong> <span class="badge done">مجاني بالكامل — 0 نقطة</span> <span class="hint">(لا خصم من رصيدك أبداً في هذه المنصة)</span></p>
       <div class="rowBtns">
@@ -225,7 +250,7 @@ input[type=range]{padding:0}
       </div>
     </div>
     <div class="card" id="writingCard" style="display:none">
-      <h2 style="margin-top:0">✍️ الكتابة جارية الآن…</h2>
+      <h2 style="margin-top:0"> الكتابة جارية الآن…</h2>
       <div class="progressWrap"><div class="progressBar" id="wBar"></div></div>
       <p id="wPct" style="font-weight:800">0%</p>
       <div class="logBox" id="wLog"></div>
@@ -253,7 +278,7 @@ input[type=range]{padding:0}
       <button class="small" type="button" onclick="markDone()">✔ وضع كمكتمل</button>
     </div>
     <textarea id="bodyText" rows="26" style="font-size:1.02rem"></textarea>
-    <h3>🤖 مساعد Gemini (اختياري — تحسين قسم)</h3>
+    <h3> مساعد Gemini (اختياري — تحسين قسم)</h3>
     <p class="hint">المفتاح يبقى على جهازك فقط ولا يدخل في أي نسخة احتياطية. بدون مفتاح يعمل المولّد المحلي كاملاً.</p>
     <div class="kbdRow">
       <div class="field"><label for="gemKey">مفتاح Gemini</label><input id="gemKey" type="password" placeholder="AIza…"/></div>
@@ -267,7 +292,7 @@ input[type=range]{padding:0}
 
 <!-- ===== Archive ===== -->
 <section class="view" id="v-archive">
-  <h1>🗂️ الأرشيف</h1>
+  <h1> الأرشيف</h1>
   <div class="card">
     <div class="kbdRow">
       <div class="field"><label for="archSearch">بحث في الأرشيف</label><input id="archSearch" placeholder="ابحث بالعنوان…" oninput="renderArchive()"/></div>
@@ -285,7 +310,7 @@ input[type=range]{padding:0}
 
 <!-- ===== CV list ===== -->
 <section class="view" id="v-cvs">
-  <h1>👤 السير الذاتية</h1>
+  <h1> السير الذاتية</h1>
   <div class="card"><p>أنشئ سيرة ذاتية احترافية بثلاث طرق: رفع ملف، لصق نص، أو تعبئة يدوية — بخمس خطوات وثمانية قوالب وثلاث لغات.</p>
   <button class="primary" type="button" onclick="go('cvbuilder')">+ إنشاء سيرة ذاتية</button>
   <div id="cvList" style="margin-top:1rem"></div></div>
@@ -293,7 +318,7 @@ input[type=range]{padding:0}
 
 <!-- ===== CV builder ===== -->
 <section class="view" id="v-cvbuilder">
-  <h1>👤 منشئ السيرة الذاتية</h1>
+  <h1> منشئ السيرة الذاتية</h1>
   <div class="card">
     <div class="tabs">
       <button type="button" data-ce="upload" class="on" onclick="cvEntry('upload')">📤 رفع ملف</button>
@@ -339,7 +364,7 @@ input[type=range]{padding:0}
 
 <!-- ===== Presentations list ===== -->
 <section class="view" id="v-press">
-  <h1>🎞️ العروض التقديمية</h1>
+  <h1> العروض التقديمية</h1>
   <div class="card"><p>عروض من بحث موجود أو من الصفر، بعشرة ثيمات ومن 5 إلى 30 شريحة، مع معاينة حيّة وتصدير للطباعة/PDF.</p>
   <button class="primary" type="button" onclick="go('presbuilder')">+ إنشاء عرض تقديمي</button>
   <div id="presList" style="margin-top:1rem"></div></div>
@@ -347,7 +372,7 @@ input[type=range]{padding:0}
 
 <!-- ===== Presentation builder ===== -->
 <section class="view" id="v-presbuilder">
-  <h1>🎞️ منشئ العروض التقديمية</h1>
+  <h1> منشئ العروض التقديمية</h1>
   <div class="grid2">
     <div class="card">
       <div class="field"><label for="pSource">المصدر</label><select id="pSource"><option value="scratch">من الصفر — موضوع جديد</option><option value="research">من بحث موجود في الأرشيف</option></select></div>
@@ -369,7 +394,7 @@ input[type=range]{padding:0}
 
 <!-- ===== Admin docs ===== -->
 <section class="view" id="v-admin">
-  <h1>🏛️ الوثائق الإدارية</h1>
+  <h1> الوثائق الإدارية</h1>
   <p class="hint">قسم يعمل كاملاً في هذه المنصة: رسائل ونماذج جاهزة بحقول قابلة للتعبئة ومعاينة وطباعة فورية.</p>
   <div class="grid2">
     <div class="card">
@@ -389,7 +414,7 @@ input[type=range]{padding:0}
 
 <!-- ===== Wallet ===== -->
 <section class="view" id="v-wallet">
-  <h1>👛 المحفظة</h1>
+  <h1> المحفظة</h1>
   <div class="grid4">
     <div class="card stat"><div class="num">150</div><div class="lbl">رصيدي المجاني (نقطة)</div></div>
     <div class="card stat"><div class="num" id="wEarned">150</div><div class="lbl">المكتسبة</div></div>
@@ -397,16 +422,48 @@ input[type=range]{padding:0}
     <div class="card stat"><div class="num">∞</div><div class="lbl">وثائق متاحة مجاناً</div></div>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">📒 سجل النقاط المجانية</h2>
+    <h2 style="margin-top:0"> سجل النقاط المجانية</h2>
     <table><thead><tr><th>التاريخ</th><th>العملية</th><th>النقاط</th><th>الرصيد</th></tr></thead>
     <tbody id="ledgerBody"></tbody></table>
     <p class="hint">سياسة المنصة: كل الوثائق مجانية وغير محدودة، فلا يُخصم أي رصيد عند التوليد. عند أي إلغاء أو فشل تقني يُعاد الرصيد تلقائياً (محاكاة منطق الاسترداد: المنفق يبقى 0 دائماً). لا توجد أي عملية شراء أو دفع داخل هذه المنصة.</p>
   </div>
 </section>
 
+<!-- ===== دفتر المعرفة ===== -->
+<section class="view" id="v-notebook">
+  <h1>دفتر المعرفة</h1>
+  <p class="hint">اسأل مصادرك أنت فقط: أضف نصوصًا أو ملفات أو روابط، ثم اسأل سؤالًا فيُجيب Gemini من مصادرك مع ذكر المصدر والمقطع. مجاني بالكامل بمفتاح Gemini النصي (الطبقة المجانية)؛ وبدون مفتاح يعمل البحث المحلي في مصادرك. مصادرك محفوظة على جهازك فقط، والمفتاح لا يدخل أبدًا في النسخ الاحتياطية.</p>
+  <div class="card">
+    <h2 style="margin-top:0">المصادر</h2>
+    <div class="field"><label for="nbSrcName">اسم المصدر</label><input id="nbSrcName" placeholder="مثال: درس الجهاز الهضمي"/></div>
+    <div class="field"><label for="nbSrcText">لصق نص المصدر</label><textarea id="nbSrcText" rows="4" placeholder="الصق هنا نص المصدر..."></textarea></div>
+    <div class="rowBtns">
+      <button class="primary" type="button" onclick="nbAddPaste()">إضافة المصدر</button>
+      <input type="file" id="nbFile" accept=".txt,.md,.csv" multiple onchange="nbAddFiles(event)" aria-label="رفع ملفات نصية كمصادر" style="max-width:230px"/>
+      <input id="nbUrl" placeholder="رابط صفحة لجلب نصها (https://…)" style="flex:1;min-width:200px" aria-label="رابط صفحة لجلب نصها"/>
+      <button type="button" onclick="nbAddUrl()">جلب من الرابط</button>
+    </div>
+    <p class="hint">الملفات النصية (.txt / .md / .csv) تُقرأ على جهازك ولا تُرفع لأي خادم. جلب الروابط يعمل فقط مع الصفحات التي تسمح بذلك؛ إن تعذّر الجلب انسخ نص الصفحة والصقه أعلاه. يُحفظ أول 20,000 حرف من كل مصدر.</p>
+    <div id="nbSrcList"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">اسأل مصادرك</h2>
+    <div class="field"><label for="nbQ">سؤالك</label><input id="nbQ" placeholder="مثال: ما وظيفة المعدة حسب المصادر؟"/></div>
+    <div class="rowBtns">
+      <button class="primary" type="button" onclick="nbAsk()">اسأل من المصادر</button>
+      <button type="button" onclick="nbSummarize()">لخّص المصادر</button>
+    </div>
+    <div id="nbAnswer" style="margin-top:1rem"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">سجل الأسئلة والأجوبة</h2>
+    <div id="nbHistory"></div>
+  </div>
+</section>
+
 <!-- ===== Settings ===== -->
 <section class="view" id="v-settings">
-  <h1>⚙️ الإعدادات</h1>
+  <h1> الإعدادات</h1>
   <div class="card">
     <div class="field"><label for="sTheme">المظهر</label><select id="sTheme"><option value="light">نهاري</option><option value="dark">ليلي</option><option value="system">حسب النظام</option></select></div>
     <div class="field"><label for="sLang">لغة الواجهة</label><select id="sLang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
@@ -414,7 +471,7 @@ input[type=range]{padding:0}
     <button class="primary" type="button" onclick="saveSettings()">💾 حفظ الإعدادات</button>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">🗄️ النسخ الاحتياطي والحفظ التلقائي</h2>
+    <h2 style="margin-top:0"> النسخ الاحتياطي والحفظ التلقائي</h2>
     <p class="hint">تُحفظ بياناتك تلقائياً على جهازك، وتُحتفظ بآخر 20 نسخة احتياطية محلية. النسخ المصدّرة لا تتضمن أي مفتاح API.</p>
     <div class="rowBtns">
       <button type="button" onclick="exportBackup()">⬇️ تصدير نسخة JSON</button>
@@ -427,12 +484,13 @@ input[type=range]{padding:0}
 
 <!-- ===== Help ===== -->
 <section class="view" id="v-help">
-  <h1>❓ المساعدة والأسئلة الشائعة</h1>
+  <h1> المساعدة والأسئلة الشائعة</h1>
   <details open><summary>كيف تعمل النقاط في هذه المنصة؟</summary><p>تحصل على 150 نقطة مجانية عند البدء، لكن الحقيقة الأجمل: <strong>كل الوثائق مجانية بالكامل</strong> في منصة غلوج يوسف، فلا يُخصم أي رصيد عند إنشاء بحث أو سيرة أو عرض. النقاط هنا سجلّ رمزي للمتابعة فقط، ولا تنتهي صلاحيتها، وعند أي إلغاء يُعاد أي خصم افتراضي فوراً.</p></details>
+  <details><summary>ما هو «دفتر المعرفة»؟</summary><p>أضف مصادرك (نص أو ملفات نصية أو روابط)، ثم اسأل سؤالًا فيُجيب Gemini من مصادرك فقط مع ذكر المصدر والمقطع، أو لخّصها، أو استمع للجواب بصوت جهازك. يعمل بمفتاح Gemini النصي المجاني نفسه؛ وبدون مفتاح يعمل البحث المحلي في مصادرك. مصادرك محفوظة على جهازك فقط.</p></details>
   <details><summary>ما اللغات المدعومة؟</summary><p>العربية والفرنسية والإنجليزية: للواجهة (من الإعدادات) وللبحوث والسير الذاتية والعروض التقديمية عند الإنشاء.</p></details>
   <details><summary>هل يمكنني تعديل مستند بعد إنشائه؟</summary><p>نعم. افتح أي بحث من الأرشيف وعدّل المتن مباشرة في المحرر ثم احفظ؛ ويمكنك إعادة التسمية والنسخ والحذف من الأرشيف، وتعديل السير والعروض بالفتح من قوائمها. لا توجد أي باقة مدفوعة — كل المزايا مفتوحة للجميع.</p></details>
   <details><summary>ما صيغ التصدير المتاحة؟</summary><p>البحوث والسير الذاتية: طباعة/PDF وملف Word ‏(.doc). العروض التقديمية: صفحة HTML قابلة للطباعة إلى PDF من المتصفح. الوثائق الإدارية: طباعة مباشرة. كما يمكنك تصدير نسخة احتياطية JSON كاملة من الإعدادات.</p></details>
-  <div class="card"><h2 style="margin-top:0">✉️ التواصل</h2><p>للدعم والملاحظات تواصل مع إدارة المنصة عبر مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة، أو عبر حسابك المعتاد لدى الأستاذ غلوج يوسف.</p></div>
+  <div class="card"><h2 style="margin-top:0"> التواصل</h2><p>للدعم والملاحظات تواصل مع إدارة المنصة عبر مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة، أو عبر حسابك المعتاد لدى الأستاذ غلوج يوسف.</p></div>
 </section>
 
 <p class="credit">من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</p>
@@ -461,6 +519,7 @@ function load(){try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(ra
 function save(backup){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
  if(backup!==false){try{var b=JSON.parse(localStorage.getItem(LSB)||"[]");b.unshift({at:Date.now(),size:JSON.stringify(S).length});b=b.slice(0,20);localStorage.setItem(LSB,JSON.stringify(b));}catch(e){}}}
 load();
+if(!S.notebook)S.notebook={sources:[],qa:[]};
 
 /* ---------- theme & clock ---------- */
 function applyTheme(){var t=S.settings.theme;var dark=t==="dark"||(t==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");$("themeBtn").textContent=dark?"☀️ نهاري":"🌙 ليلي";$("sTheme").value=t;}
@@ -469,14 +528,14 @@ function tick(){var d=new Date();$("clock").textContent=d.toLocaleDateString("ar
 setInterval(tick,1000);tick();
 
 /* ---------- i18n nav ---------- */
-var I18N={ar:{create:"إنشاء",menu:"القائمة",dash:"لوحة التحكم",archive:"الأرشيف",cvs:"السير الذاتية",press:"العروض التقديمية",admin:"الوثائق الإدارية",wallet:"المحفظة",settings:"الإعدادات",help:"المساعدة"},
-fr:{create:"Créer",menu:"Menu",dash:"Tableau de bord",archive:"Archives",cvs:"CVs",press:"Présentations",admin:"Documents administratifs",wallet:"Portefeuille",settings:"Paramètres",help:"Aide"},
-en:{create:"Create",menu:"Menu",dash:"Dashboard",archive:"Archive",cvs:"CVs",press:"Presentations",admin:"Administrative docs",wallet:"Wallet",settings:"Settings",help:"Help"}};
+var I18N={ar:{create:"إنشاء",menu:"القائمة",dash:"لوحة التحكم",archive:"الأرشيف",cvs:"السير الذاتية",press:"العروض التقديمية",admin:"الوثائق الإدارية",wallet:"المحفظة",nb:"دفتر المعرفة",settings:"الإعدادات",help:"المساعدة"},
+fr:{create:"Créer",menu:"Menu",dash:"Tableau de bord",archive:"Archives",cvs:"CVs",press:"Présentations",admin:"Documents administratifs",wallet:"Portefeuille",nb:"Carnet de connaissances",settings:"Paramètres",help:"Aide"},
+en:{create:"Create",menu:"Menu",dash:"Dashboard",archive:"Archive",cvs:"CVs",press:"Presentations",admin:"Administrative docs",wallet:"Wallet",nb:"Knowledge Notebook",settings:"Settings",help:"Help"}};
 function applyLang(){var d=I18N[S.settings.lang]||I18N.ar;document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});$("sLang").value=S.settings.lang;}
 
 /* ---------- navigation ---------- */
-var VIEWMAP={dashboard:"v-dashboard",archive:"v-archive",cvs:"v-cvs",press:"v-press",admin:"v-admin",wallet:"v-wallet",settings:"v-settings",help:"v-help",wizard:"v-wizard",editor:"v-editor",cvbuilder:"v-cvbuilder",presbuilder:"v-presbuilder"};
-function go(v){document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});var el=$(VIEWMAP[v]);if(el)el.classList.add("on");document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===v)});window.scrollTo(0,0);if(v==="dashboard")renderDash();if(v==="archive")renderArchive();if(v==="cvs")renderCvList();if(v==="press")renderPresList();if(v==="settings")renderBackups();if(v==="wallet")renderLedger();}
+var VIEWMAP={dashboard:"v-dashboard",archive:"v-archive",cvs:"v-cvs",press:"v-press",admin:"v-admin",wallet:"v-wallet",notebook:"v-notebook",settings:"v-settings",help:"v-help",wizard:"v-wizard",editor:"v-editor",cvbuilder:"v-cvbuilder",presbuilder:"v-presbuilder"};
+function go(v){document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});var el=$(VIEWMAP[v]);if(el)el.classList.add("on");document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===v)});window.scrollTo(0,0);if(v==="dashboard")renderDash();if(v==="archive")renderArchive();if(v==="cvs")renderCvList();if(v==="press")renderPresList();if(v==="settings")renderBackups();if(v==="wallet")renderLedger();if(v==="notebook")renderNb();}
 document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-nav"))})});
 $("newResearchBtn").addEventListener("click",function(){startResearch()});
 $("newCvBtn").addEventListener("click",function(){go("cvbuilder")});
@@ -608,6 +667,133 @@ function geminiImprove(){var key=getKey();var ask=$("gemAsk").value.trim()||"ح�
  attempt(0);}
 function showFromTo(from,to){$("mTitle").textContent="معاينة التحسين: من ← إلى";$("mBody").innerHTML='<h3>النص الحالي (من)</h3><div class="logBox" style="white-space:pre-wrap">'+esc(from.slice(0,900))+'…</div><h3>النص المقترح (إلى)</h3><div class="logBox" style="white-space:pre-wrap">'+esc(to.slice(0,1500))+'</div>';$("mBtns").innerHTML='<button class="primary" type="button" id="mApply">✔ تطبيق المقترح</button><button type="button" onclick="closeModal()">إلغاء</button>';$("modal").classList.add("on");$("mApply").addEventListener("click",function(){$("bodyText").value=to;updCounts();closeModal();toast("✔ طُبّق التحسين — لا تنس الحفظ");});}
 function closeModal(){$("modal").classList.remove("on")}
+
+
+/* ---------- دفتر المعرفة ---------- */
+function nbSave(){save(false)}
+function nbAddPaste(){
+  var name=$("nbSrcName").value.trim()||("مصدر "+(S.notebook.sources.length+1));
+  var text=$("nbSrcText").value.trim();
+  if(!text){toast("الصق نص المصدر أولاً");return}
+  S.notebook.sources.push({id:uid(),name:name,text:text.slice(0,20000),at:Date.now(),kind:"لصق"});
+  $("nbSrcText").value="";$("nbSrcName").value="";nbSave();renderNb();toast("أُضيف المصدر: "+name);
+}
+function nbAddFiles(ev){
+  var files=ev.target.files;if(!files||!files.length)return;
+  var done=0;
+  Array.prototype.forEach.call(files,function(f){
+    var r=new FileReader();
+    r.onload=function(){S.notebook.sources.push({id:uid(),name:f.name,text:String(r.result||"").slice(0,20000),at:Date.now(),kind:"ملف"});done++;if(done===files.length){nbSave();renderNb();toast("أُضيفت "+done+" ملفات كمصادر")}};
+    r.onerror=function(){done++;if(done===files.length){nbSave();renderNb()}toast("تعذّرت قراءة الملف: "+f.name)};
+    r.readAsText(f);
+  });
+  ev.target.value="";
+}
+function nbAddUrl(){
+  var url=$("nbUrl").value.trim();if(!url){toast("أدخل رابطًا أولاً");return}
+  if(!/^https?:\/\//i.test(url)){url="https://"+url}
+  renderNb();
+  $("nbSrcList").innerHTML='<p class="hint">يجلب نص الرابط…</p>';
+  fetch(url).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,"text/html");
+    var txt=(doc.body?doc.body.innerText:"").replace(/[ \t]+\n/g,"\n").trim();
+    if(!txt)throw new Error("empty");
+    var name=url.replace(/^https?:\/\//,"").slice(0,60);
+    S.notebook.sources.push({id:uid(),name:name,text:txt.slice(0,20000),at:Date.now(),kind:"رابط"});
+    $("nbUrl").value="";nbSave();renderNb();toast("أُضيف المصدر من الرابط");
+  }).catch(function(){renderNb();toast("تعذّر جلب الرابط (الموقع يمنع القراءة من المتصفح) — انسخ نصه والصقه أعلاه")});
+}
+function nbDelSrc(id){S.notebook.sources=S.notebook.sources.filter(function(s){return s.id!==id});nbSave();renderNb()}
+function nbLocalSearch(q){
+  var words=q.split(/\s+/).filter(function(w){return w.length>2});
+  var out=[];
+  S.notebook.sources.forEach(function(s){
+    var sents=s.text.match(/[^.!؟\n]+[.!؟\n]?/g)||[];
+    sents.forEach(function(sn){
+      if(!sn||sn.trim().length<10)return;
+      var hit=words.some(function(w){return sn.indexOf(w)>-1});
+      if(hit)out.push({src:s.name,txt:sn.trim().slice(0,300)});
+    });
+  });
+  return out.slice(0,6);
+}
+function nbGemini(prompt,ok,fail){
+  var key=getKey();localStorage.setItem(LSK,key);
+  var models=["gemini-3.8-flash","gemini-3.5-flash-lite"];
+  function attempt(i){if(i>=models.length){fail();return}
+    var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort()},30000);
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}).then(function(r){clearTimeout(to);return r.json()}).then(function(j){var txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text;if(!txt)throw new Error("empty");ok(txt)}).catch(function(){clearTimeout(to);attempt(i+1)})}
+  attempt(0);
+}
+function nbCtx(){
+  return S.notebook.sources.map(function(s,i){return "[المصدر "+(i+1)+": "+s.name+"]\n"+s.text.slice(0,4000)}).join("\n\n");
+}
+function nbSpeakBtns(){
+  return '<div class="rowBtns" style="margin-top:.6rem"><button type="button" onclick="nbSpeak()">استمع للجواب</button><button type="button" onclick="nbStopSpeak()">إيقاف القراءة</button></div>';
+}
+function nbAsk(){
+  var q=$("nbQ").value.trim();if(!q){toast("اكتب سؤالك أولاً");return}
+  if(!S.notebook.sources.length){$("nbAnswer").innerHTML='<p style="color:var(--danger)">أضف مصدرًا واحدًا على الأقل قبل السؤال.</p>';return}
+  var key=getKey();
+  var box=$("nbAnswer");box.innerHTML='<p class="hint">يُحلَّل السؤال من مصادرك…</p>';
+  if(!key){
+    var hits=nbLocalSearch(q);
+    var html='<h3>مقتطفات مطابقة من مصادرك (بحث محلي — بدون مفتاح Gemini)</h3>';
+    var plain="";
+    if(!hits.length){html+='<p class="hint">لم أجد مقتطفًا يطابق كلمات سؤالك في المصادر. جرّب صياغة أخرى، أو أضف مفتاح Gemini ليصوغ جوابًا كاملًا.</p>'}
+    else{hits.forEach(function(h){html+='<div class="logBox" style="margin:.4rem 0"><b>المصدر: '+esc(h.src)+'</b><br>'+esc(h.txt)+'</div>';plain+=h.txt+" "})}
+    box.innerHTML=html+nbSpeakBtns();window._nbLastAnswer=plain||"لا توجد مقتطفات مطابقة.";
+    nbLogQA(q,plain||"لا توجد مقتطفات مطابقة.",true);return;
+  }
+  var prompt="أنت مساعد بحثي. أجب عن السؤال التالي اعتمادًا حصريًا على المصادر المرفقة أدناه، ولا تضف أي معلومة خارجها. بعد كل فقرة في جوابك اذكر الاستشهاد بهذا الشكل: [المصدر: اسم المصدر — «مقطع قصير حرفي من المصدر»]. إن لم تجد الجواب في المصادر فقل بوضوح: «لا يوجد جواب في المصادر المرفقة». أجب بالعربية.\n\nالسؤال: "+q+"\n\n"+nbCtx();
+  nbGemini(prompt,function(txt){
+    box.innerHTML='<h3>الجواب (من مصادرك)</h3><div style="white-space:pre-wrap;line-height:1.9">'+esc(txt)+'</div>'+nbSpeakBtns();
+    window._nbLastAnswer=txt;nbLogQA(q,txt,false);
+  },function(){
+    var hits2=nbLocalSearch(q);var html='<p style="color:var(--danger)">تعذّر الاتصال بـ Gemini — هذه مقتطفات من البحث المحلي:</p>';
+    if(!hits2.length)html+='<p class="hint">لا مقتطفات مطابقة.</p>';
+    hits2.forEach(function(h){html+='<div class="logBox" style="margin:.4rem 0"><b>المصدر: '+esc(h.src)+'</b><br>'+esc(h.txt)+'</div>'});
+    box.innerHTML=html;
+  });
+}
+function nbSummarize(){
+  if(!S.notebook.sources.length){toast("أضف مصدرًا أولاً");return}
+  var key=getKey();var box=$("nbAnswer");box.innerHTML='<p class="hint">يُلخَّص…</p>';
+  if(!key){
+    var html='<h3>ملخص محلي (بداية كل مصدر)</h3>';
+    S.notebook.sources.forEach(function(s){html+='<div class="logBox" style="margin:.4rem 0"><b>'+esc(s.name)+'</b><br>'+esc(s.text.slice(0,400))+'…</div>'});
+    box.innerHTML=html;return;
+  }
+  nbGemini("لخّص المصادر التالية في نقاط واضحة بالعربية، مع ذكر اسم المصدر بعد كل نقطة رئيسية:\n\n"+nbCtx(),function(txt){
+    box.innerHTML='<h3>ملخص المصادر</h3><div style="white-space:pre-wrap;line-height:1.9">'+esc(txt)+'</div>'+nbSpeakBtns();
+    window._nbLastAnswer=txt;
+  },function(){box.innerHTML='<p style="color:var(--danger)">تعذّر الاتصال بـ Gemini.</p>'});
+}
+function nbLogQA(q,a,local){
+  S.notebook.qa.unshift({q:q,a:String(a||"").slice(0,2000),at:Date.now(),local:!!local});
+  S.notebook.qa=S.notebook.qa.slice(0,20);nbSave();renderNbHistory();
+}
+function nbSpeak(){
+  if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير مدعومة في هذا المتصفح");return}
+  window.speechSynthesis.cancel();
+  var txt=window._nbLastAnswer||"";if(!txt){toast("لا يوجد جواب لقراءته بعد");return}
+  var u=new SpeechSynthesisUtterance(txt);u.lang="ar-SA";u.rate=1;
+  var vs=window.speechSynthesis.getVoices().filter(function(v){return (v.lang||"").toLowerCase().indexOf("ar")===0});
+  if(vs.length)u.voice=vs[0];
+  window.speechSynthesis.speak(u);
+}
+function nbStopSpeak(){if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+function renderNb(){
+  var el=$("nbSrcList");if(!el)return;
+  if(!S.notebook.sources.length){el.innerHTML='<p class="hint">لا مصادر بعد — أضف أول مصدر أعلاه.</p>'}
+  else{el.innerHTML=S.notebook.sources.map(function(s){return '<div class="logBox" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:.4rem 0"><span><b>'+esc(s.name)+'</b> <span class="hint">('+esc(s.kind||"")+' — '+s.text.length+' حرف)</span></span><button type="button" onclick="nbDelSrc(\''+s.id+'\')">حذف</button></div>'}).join("")}
+  renderNbHistory();
+}
+function renderNbHistory(){
+  var el=$("nbHistory");if(!el)return;
+  if(!S.notebook.qa.length){el.innerHTML='<p class="hint">لا أسئلة بعد.</p>';return}
+  el.innerHTML=S.notebook.qa.map(function(x){return '<div class="logBox" style="margin:.4rem 0;max-height:none"><b>س: '+esc(x.q)+'</b><br><span style="white-space:pre-wrap">'+esc(x.a||"")+'</span><br><span class="hint">'+new Date(x.at).toLocaleString("ar-DZ")+(x.local?" — بحث محلي":" — جواب Gemini")+'</span></div>'}).join("");
+}
 
 /* ---------- archive ---------- */
 var ATAB="all";
